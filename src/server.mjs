@@ -33,7 +33,7 @@ async function handler(req,res){
   if(route.startsWith('/api/')){
    if(!['GET','HEAD'].includes(method))checkOrigin(req);
    if(route==='/api/login'&&method==='POST'){
-    const b=await body(req),key=req.socket.remoteAddress+'|'+String(b.identifier).toLowerCase(),now=Date.now(),attempt=limits.get(key)||{n:0,reset:now+15*60*1000};if(attempt.reset<=now){attempt.n=0;attempt.reset=now+15*60*1000}if(attempt.n>=5)return json(res,429,{error:'Demasiados intentos. Intenta dentro de 15 minutos.'});attempt.n++;limits.set(key,attempt);
+    const b=await body(req),key=req.socket.remoteAddress+'|'+String(b.identifier).trim().toLowerCase(),now=Date.now(),attempt=limits.get(key)||{n:0,reset:now+15*60*1000};if(attempt.reset<=now){attempt.n=0;attempt.reset=now+15*60*1000}if(attempt.n>=5)return json(res,429,{error:'Demasiados intentos. Intenta dentro de 15 minutos.'});attempt.n++;limits.set(key,attempt);
     const result=await transaction(s=>{const u=s.users.find(u=>u.active&&(u.employee_number===String(b.identifier).trim()||u.email.toLowerCase()===String(b.identifier).trim().toLowerCase()));const cred=u&&s.credentials.find(c=>c.user_id===u.id);const valid=verifyPassword(String(b.password||''),cred?.password_hash||dummyPasswordHash);if(!cred||!valid)throw new DomainError('Credenciales incorrectas.',401);const value=token(),created=new Date();s.sessions.push({id:randomUUID(),user_id:u.id,token_hash:hashToken(value),created_at:created.toISOString(),expires_at:new Date(+created+8*3600000).toISOString(),revoked_at:null});return{value,data:new Service(s,u.id).bootstrap()}});limits.delete(key);return json(res,200,result.data,{'Set-Cookie':`sigd=${result.value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${process.env.COOKIE_SECURE==='1'?'; Secure':''}`});
    }
    if(route==='/api/logout'&&method==='POST'){await transaction(s=>{const svc=current(s,req);for(const session of s.sessions.filter(x=>x.user_id===svc.userId&&!x.revoked_at))session.revoked_at=new Date().toISOString()});return json(res,200,{ok:true},{'Set-Cookie':'sigd=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})}
@@ -75,3 +75,4 @@ async function handler(req,res){
 export {handler,repo};
 const server=createServer(handler);server.requestTimeout=30000;server.headersTimeout=15000;server.listen(Number(process.env.PORT||4200),process.env.HOST||'127.0.0.1',()=>console.log('SIGD en http://'+(process.env.HOST||'127.0.0.1')+':'+(process.env.PORT||4200)));
 process.on('SIGINT',()=>server.close(()=>{repo.close?.();process.exit()}));
+
