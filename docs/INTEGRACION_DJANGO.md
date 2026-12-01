@@ -1,13 +1,9 @@
-# Integración con sigd-sistema
+# Integración vigente con Django
 
-El esquema de negocio sigue siendo `public`, definido por `modelo/schema.json` y `001_schema.sql`: 58 tablas, 90 FK. Django no debe ejecutar sus migraciones experimentales sobre este esquema. `002_django_control.sql` crea `sigd_control`; Django lo selecciona mediante `DJANGO_DB_SCHEMA=sigd_control` y un `search_path` sin `public`.
+Esta revisión sustituye las indicaciones anteriores sobre un proxy Node y `sigd_control`. El sistema actual de Carlos usa Django nativo y el esquema `public`.
 
-Clonar los repositorios como carpetas hermanas. El `docker-compose.yml` de `sigd-sistema` construye `Dockerfile.migrations` de este repositorio, aplica ambas migraciones y solo después inicia el dominio y Django. El servidor PostgreSQL no necesita un puerto publicado. `DATABASE_URL` del dominio y del migrador apunta a `db:5432/sigd`; Django usa POSTGRES_DB/USER/PASSWORD/HOST/PORT y su esquema técnico.
+Seguir el [README](../README.md) y el [ADR-010 versión 2](adr/ADR-010_Compatibilidad_BD_Django.pdf). Aplicar las migraciones originales del sistema mediante `tools/migrate_chen.py` y después las extensiones Chen del mismo comando. `DATABASE_URL` debe apuntar a la misma base que las variables `POSTGRES_*` del sistema.
 
-La identidad institucional está únicamente en `public.users`, `credentials`, `role_assignments` y `sessions`. La aplicación no siembra ni autentica usuarios institucionales en las tablas experimentales de `sigd_control`. No usar `sembrar_demo` de Django para operar el sistema integrado. La semilla autorizada de desarrollo es `SIGD_DEMO=1` del dominio Node; nunca habilitarla contra datos institucionales.
+No cambiar el repositorio del sistema, duplicar usuarios, usar migraciones ficticias o aplicar los SQL Node anteriores sobre la misma base. El migrador comprueba el contrato y rechaza una instalación que corresponda a otro esquema.
 
-Las migraciones se serializan con bloqueo consultivo de sesión y cada SQL se aplica una vez. Antes de ejecutar sobre una base existente se comprueba que `public.users` tenga el contrato canónico; una tabla creada por el esqueleto Django se rechaza con mensaje y sin reescribir ni eliminar datos. Si ocurrió esa colisión, respaldar y planificar una migración de datos específica; no aplicar `--fake-initial` como solución.
-
-Los UUID v7 se generan en `sigd-sistema` para registros nuevos. Los identificadores históricos, incluidos UUID v4 y claves sintéticas de demostración, conservan su valor y sus FK. PostgreSQL 17 no se configura con una función inexistente de generación v7.
-
-Ver ADR-010 y ADR-011 en `Poxym/sigd-sistema/docs/adr/`. Firebase mantiene el mismo modelo lógico como proveedor alternativo; no replica automáticamente PostgreSQL.
+Referencia verificada: `Poxym/sigd-sistema@caf82b1cea515dde98820d5b0dd2b71686c097d7`. Evidencia: [PostgreSQL 17 y suite original de 69 pruebas](https://github.com/Poxym/sigd-postgres/actions/runs/46660459688).
