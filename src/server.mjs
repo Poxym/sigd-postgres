@@ -28,6 +28,7 @@ async function handler(req,res){
  try{
   const url=new URL(req.url,'http://localhost'),route=url.pathname,method=req.method;
   if(route==='/api/health')return json(res,200,await transaction(()=>({ok:true,provider:process.env.DB_PROVIDER||'sqlite',schemaVersion:schema.version})));
+   if(route==='/api/periods'&&method==='POST'){const b=await body(req);return json(res,201,await transaction(s=>current(s,req).createPeriod(b)))}
    if(route==='/api/periods'&&method==='GET')return json(res,200,await transaction(s=>{current(s,req);return s.periods}));
   if(route.startsWith('/api/')){
    if(!['GET','HEAD'].includes(method))checkOrigin(req);
