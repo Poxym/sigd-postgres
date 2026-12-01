@@ -1,0 +1,56 @@
+entidad,pagina_pdf,tabla,gestion
+USUARIO,3,users,django
+ROL,3,roles,django
+ASIGNACIÓN ROL,3,role_assignments,django
+PERIODO ACADÉMICO,4,periods,django
+PERMISO,3,permissions,chen
+UNIVERSIDAD,4,universities,chen
+CAMPUS,4,campuses,chen
+CARRERA,4,careers,chen
+PLAN ESTUDIO,4,study_plans,chen
+SEMESTRE PLAN,4,curriculum_semesters,chen
+MATERIA,4,subjects,chen
+ASIGNATURA PLAN,4,curriculum_subjects,chen
+GRUPO,4,groups,chen
+PERIODO CAPTURA,4,capture_windows,chen
+CATEGORÍA DOCENTE,3,teacher_categories,chen
+DOCENTE,3,teachers,chen
+GRADO ESTUDIO,3,degrees,chen
+DISTINCIÓN,3,distinctions,chen
+ADSCRIPCIÓN DOCENTE,3,affiliations,chen
+ASIGNACIÓN MATERIA,4,teaching_assignments,chen
+SESIÓN,3,sessions,chen
+BITÁCORA,3,audit_events,chen
+NOTIFICACIÓN,3,notifications,chen
+RUBRO ACADÉMICO,5,rubrics,chen
+ACTIVIDAD ACADÉMICA,5,activities,chen
+CLASIFICACIÓN ACTIVIDAD,5,activity_classifications,chen
+CONFIGURACIÓN RUBRO,5,rubric_configuration,chen
+CONFIGURACIÓN ACTIVIDAD,5,activity_configuration,chen
+DEFINICIÓN CAMPO,5,field_definitions,chen
+OPCIÓN CAMPO,5,field_options,chen
+TIPO EVIDENCIA,5,evidence_types,chen
+CATÁLOGO VERSIÓN,6,catalog_versions,chen
+DOCUMENTO DOCENTE,6,documents,chen
+CATÁLOGO SNAPSHOT,6,catalog_snapshots,chen
+VERSIÓN DOCUMENTO,6,document_versions,chen
+SECCIÓN DOCUMENTO,6,document_sections,chen
+PROYECTO,6,projects,chen
+REGISTRO ACTIVIDAD,6,activity_records,chen
+VALOR CAMPO,6,field_values,chen
+EVIDENCIA,6,evidence,chen
+REVISIÓN,6,reviews,chen
+OBSERVACIÓN,6,observations,chen
+PLAN DE TRABAJO,7,work_plans,chen
+INFORME ACTIVIDAD,7,activity_reports,chen
+CURSO IMPARTIDO,7,course_results,chen
+CONSULTA REGISTRADA,8,registered_queries,chen
+INDICADOR,8,indicators,chen
+PANEL,8,panels,chen
+(relación normalizada),4,career_campuses,chen
+(relación normalizada),3,role_permissions,chen
+(relación normalizada),5,activity_evidence_types,chen
+(relación normalizada),6,selected_options,chen
+(relación normalizada),8,panel_indicators,chen
+(relación normalizada),8,panel_roles,chen
+(relación normalizada),8,query_parameters,chen

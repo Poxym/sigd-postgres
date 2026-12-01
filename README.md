@@ -1,58 +1,57 @@
-> Integración 30/11/2026: ver [compatibilidad Django/Angular](docs/INTEGRACION_DJANGO.md) y los ADR-010/ADR-011 del repositorio del sistema. Los resultados de abajo conservan la validación histórica; no equivalen a un despliegue institucional.
+# SIGD · PostgreSQL basado en Chen V2
 
-# SIGD PostgreSQL
+Base de datos compatible con el Django nativo de Carlos, verificada contra `Poxym/sigd-sistema@caf82b1cea515dde98820d5b0dd2b71686c097d7`. El código del sistema se utiliza en **solo lectura**. Todos los cambios de esta revisión pertenecen a este repositorio.
 
-Implementación física del modelo relacional corregido: 58 tablas, 90 FK, índices, unicidad, controles de rangos y protección de versiones históricas. Las migraciones se generan desde el mismo `modelo/schema.json` que usa el servicio de dominio.
+La fuente obligatoria es [SIGD_Modelo_ER_Chen-V2.pdf](modelo/chen-v2/SIGD_Modelo_ER_Chen-V2.pdf): 48 entidades representadas mediante 55 tablas de negocio, de las cuales 4 son creadas por Django y 51 se añaden aquí. Las tablas técnicas de Django no forman parte de ese conteo. Las migraciones Chen instalan 81 FK adicionales a las nativas.
 
-## Arranque
+- [ADR-010: compatibilidad con el sistema](docs/adr/ADR-010_Compatibilidad_BD_Django.pdf).
+- [ADR-011: transformación relacional del Chen](docs/adr/ADR-011_BD_Chen_V2.pdf).
+- [Modelo canónico](modelo/chen-v2/schema.json), [trazabilidad por entidad y página](modelo/chen-v2/trazabilidad.csv) y [diccionario de columnas](modelo/chen-v2/diccionario.csv).
+- [Diagrama físico en PDF vectorial](docs/diagramas/SIGD_ER_Chen_V2.pdf) y [SVG ampliable](docs/diagramas/SIGD_ER_Chen_V2.svg). Muestran claves y FK de las 55 tablas; cardinalidades y reglas completas en ADR-011 y SQL. El Chen fuente conserva la notación conceptual original.
+- [Prueba real de integración](https://github.com/Poxym/sigd-postgres/actions/runs/46660459688): PostgreSQL 17, recorrido de API/SQL y las 69 pruebas originales de Django, sin editar el sistema.
 
-Requiere Node.js 24 o posterior y PostgreSQL 17. Con Docker iniciado:
+## Conectar a la base del sistema actual
 
-```powershell
-Copy-Item .env.example .env
-# Cambiar POSTGRES_PASSWORD y DATABASE_URL en .env.
-docker compose up -d
-npm.cmd install
-npm.cmd run migrate
-npm.cmd run seed
-npm.cmd start
-```
+Usar **la misma instancia y base de datos de Carlos**. No iniciar otro PostgreSQL en paralelo. Tener un respaldo de la instancia existente y el checkout del sistema junto a este repositorio, con el contrato indicado arriba.
 
-El comando `migrate` aplica cada archivo una sola vez y registra su nombre en `schema_migrations`. Docker conserva los datos en el volumen `pgdata`.
+Requisitos: Python 3.13 y PostgreSQL 17. Instalar `python -m pip install -r requirements.txt`. Para el host local se usa el puerto publicado; en la red del Compose del sistema el host es `db`. Usar las credenciales reales de la instalación, sin guardarlas en Git.
 
-La API se abre en `http://127.0.0.1:4203/api/health`; este proyecto de base de datos no sirve la interfaz completa. El proyecto `sigd-sistema` incluye el frontend y puede apuntar a esta misma base con `DB_PROVIDER=postgres`.
+Ejemplo en PowerShell, desde este repositorio:
 
 ```powershell
-npm.cmd test
-npm.cmd run test:provider
-npm.cmd run check
+$env:SIGD_SYSTEM_DIR = '../sigd-sistema'
+# Definir DATABASE_URL mediante el entorno de la instalación.
+# Debe representar los mismos POSTGRES_DB/USER/PASSWORD/HOST/PORT del sistema.
+python tools/migrate_chen.py
+python tools/verify_chen.py
 ```
 
-`seed` crea datos sintéticos cuando `SIGD_DEMO=1`. No incluye transcripciones, conversaciones privadas ni datos reales de docentes. Las credenciales de prueba se documentan en el proyecto del sistema; no usarlas en producción.
+También están disponibles `npm run migrate` y `npm run check`; usan `SIGD_PYTHON` si se necesita indicar la ruta de Python. El wrapper Node carga `.env`; al invocar Python directamente hay que exportar las variables al entorno. `.env.example` muestra los nombres y una URL de ejemplo, no las credenciales productivas.
 
-## Persistencia y reglas
+El migrador comprueba las huellas de los modelos y migraciones críticos del backend, ejecuta sus migraciones originales y después `migrations/chen/001..003`. Usa bloqueo asesor, transacciones por archivo y checksums en `chen_migrations`. Repetirlo conserva las identidades y contraseñas. No editar un SQL que ya fue aplicado: añadir una migración nueva.
 
-El adaptador conserva columnas nativas de PostgreSQL y parametriza sus consultas. Cada transacción usa un único cliente del pool, comprueba integridad y aplica solamente los cambios de las filas. Un bloqueo transaccional serializa las escrituras del repositorio central. Ver [transacciones en node-postgres](https://node-postgres.com/features/transactions).
+Si `public.users` o `public.periods` corresponde al contrato Node anterior, el proceso **se detiene antes de migrar**. No borra ni renombra tablas, no importa datos automáticamente y no registra migraciones ficticias. Esa base necesita un traslado revisado a una instancia Django/Chen separada. No mezclar `migrations/001_schema.sql` o `002_django_control.sql` con el recorrido actual.
 
-`document_versions`, `catalog_versions` y `audit_events` tienen protección de inmutabilidad. Las FK restringen eliminaciones y son diferibles para permitir la inserción transaccional de relaciones cíclicas. Las restricciones temporales y la prohibición de autoaprobar se comprueban en el servicio. Los archivos de evidencia quedan fuera de las tablas.
+El `compose.yaml` de este repositorio se reserva para una **base aislada**. Su perfil `migrate` monta el sistema en solo lectura. No es el comando para añadir un segundo servidor a la instalación de Carlos.
 
-Los documentos conservan JSONB para su contenido congelado y, a la vez, proyecciones relacionales de secciones, registros y valores. La proyección se actualiza en la misma transacción. Las lecturas históricas usan la instantánea congelada.
+## Propiedad y reglas de integración
 
-## Estado de validación (23/11/2026)
+Django conserva `users`, `roles`, `role_assignments`, `periods`, `django_session` y `verification_challenges`, con sus tipos, hashes y endpoints originales. Las extensiones usan `public`, strings UUID v7 de 36 caracteres y FK al núcleo. No existe un segundo login ni se necesita el gateway Node para el acceso nativo.
 
-Ejecutado contra PostgreSQL 17 (`postgres:17-alpine` en Docker), base vacía:
+Carrera-Campus es M:N. Cada documento tiene snapshot propio y exactamente un subtipo Plan/Informe. La versión de documento usa `(documento_id, numero)`. El Informe sigue un Plan único y la versión aprobada correspondiente. Catálogos publicados, snapshots y versiones congeladas no se reescriben. Las relaciones multivaluadas tienen tablas puente; los porcentajes se derivan de conteos con denominador congelado.
 
-| Comprobación | Resultado |
-|---|---|
-| `npm run migrate` sobre base vacía, y una segunda vez | aplica `001_schema.sql`; la segunda vez no repite |
-| Tablas y FK creadas | 58 tablas, 90 FOREIGN KEY |
-| FK huérfana y `code` duplicado | rechazados por la base |
-| `UPDATE`/`DELETE` sobre `document_versions` | rechazados por el disparador `immutable_row()` |
-| `npm test` (dominio compartido) | 26/26 |
-| `npm run test:provider` | 1/1 |
-| `npm run seed`, `npm run check`, `/api/health` | correcto |
-| Recorrido completo en navegador con `sigd-sistema` sobre esta base (plan, envío, aprobación, informe, evidencia, Administración, Reportes) | 11/11 pasos; en la base quedan plan aprobado, informe en borrador, 2 versiones y 1 evidencia |
+Los vínculos de Reportes con identidad conservan el carácter **propuesto** que señala Chen y requieren acuerdo de su responsable. La fórmula institucional de porcentaje de avance no está definida en la fuente y queda pendiente. La tabla `sessions` representa contexto Chen opcional ligado a `django_session`; el sistema actual no la rellena automáticamente. No modifica la autenticación de Carlos.
 
-No se probaron carga concurrente de 114 usuarios ni un servidor gestionado en la nube.
+La preparación de la BD no implementa las pantallas o servicios pendientes de Plan, Informe o Reportes en el sistema. La evidencia prueba el contrato actual y recorridos de persistencia; no equivale a acceso a producción, envío SMTP productivo ni una certificación de carga concurrente.
 
-El modelo y sus fuentes editables están en `modelo/`; el diagrama relacional oficial es `modelo/diagrama_relacional/SIGD_Diagrama_Relacional.pdf`. Semanas efectivas, carga nominal, máximo semanal y umbral de reprobación se configuran por periodo. Por acuerdo del equipo (22/11) el periodo semilla aplica 40 h semanales como máximo obligatorio al enviar el plan; el resto de valores son ejemplos que requieren ratificación institucional.
+## Pruebas y evidencia
+
+`python -m unittest discover -s tests -v` verifica el modelo. El workflow `chen-v2.yml` arranca PostgreSQL 17, aplica las migraciones, ejecuta la API original y el SQL de negocio y después corre las 69 pruebas nativas sobre una base PostgreSQL con las extensiones Chen.
+
+`python tools/verify_chen.py` realiza inventario sin crear datos sintéticos. `--exercise` requiere `SIGD_ALLOW_TEST_DATA=1` y una base terminada en `_ci` o iniciada en `test_`; crea datos de prueba y **no debe ejecutarse contra la base operativa**. El workflow conserva `evidence/verification.json` como artefacto y exige `git diff` y ausencia de archivos nuevos en el checkout del sistema.
+
+El contrato está fijado a una revisión concreta. Si Carlos cambia modelos o migraciones, revisar la compatibilidad y renovar las huellas después de probar; no quitar la comprobación para forzar el despliegue.
+
+## Antecedentes
+
+`src/`, su esquema de 58 tablas, las migraciones SQL en la raíz de `migrations/` y `legacy/migrate-node.mjs` pertenecen a la arquitectura Node previa. Se conservan como antecedente y sus comandos llevan el sufijo `:legacy`. No son la fuente canónica ni el recorrido de instalación actual. El modelo actual está en `modelo/chen-v2/`, y `modelo/schema.json` replica su contenido.

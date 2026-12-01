@@ -1,0 +1,336 @@
+entidad,tabla,columna,tipo,nullable,pk,default,referencia,atributo_fuente
+USUARIO,users,id,varchar(36),False,True,,,id
+USUARIO,users,password,varchar(128),False,False,,,clave de acceso (hash)
+USUARIO,users,last_login,timestamptz,True,False,,,técnico Django
+USUARIO,users,auth_uid,varchar(128),True,False,,,técnico proveedor
+USUARIO,users,numero_empleado,varchar(20),False,False,,,número empleado
+USUARIO,users,nombres,varchar(120),False,False,,,nombre.nombres
+USUARIO,users,primer_apellido,varchar(120),False,False,,,nombre.primer apellido
+USUARIO,users,segundo_apellido,varchar(120),False,False,,,nombre.segundo apellido
+USUARIO,users,correo,varchar(254),False,False,,,correo institucional
+USUARIO,users,is_active,boolean,False,False,,,estado
+USUARIO,users,is_staff,boolean,False,False,,,técnico Django
+USUARIO,users,is_superuser,boolean,False,False,,,técnico Django
+ROL,roles,id,varchar(36),False,True,,,id
+ROL,roles,codigo,varchar(40),False,False,,,clave técnica
+ROL,roles,nombre,varchar(120),False,False,,,nombre
+ROL,roles,activo,boolean,False,False,,,estado
+ASIGNACIÓN ROL,role_assignments,id,varchar(36),False,True,,,id
+ASIGNACIÓN ROL,role_assignments,inicio,date,False,False,,,fecha inicio
+ASIGNACIÓN ROL,role_assignments,fin,date,True,False,,,fecha fin
+ASIGNACIÓN ROL,role_assignments,campus_id,varchar(36),True,False,,campuses.id,campus id
+ASIGNACIÓN ROL,role_assignments,carrera_id,varchar(36),True,False,,careers.id,carrera id
+ASIGNACIÓN ROL,role_assignments,usuario_id,varchar(36),False,False,,users.id,usuario id
+ASIGNACIÓN ROL,role_assignments,rol_id,varchar(36),False,False,,roles.id,rol id
+PERIODO ACADÉMICO,periods,id,varchar(36),False,True,,,id
+PERIODO ACADÉMICO,periods,clave,varchar(20),False,False,,,identificador visible Django
+PERIODO ACADÉMICO,periods,inicio,date,False,False,,,fecha inicio
+PERIODO ACADÉMICO,periods,fin,date,False,False,,,fecha fin
+PERIODO ACADÉMICO,periods,semanas_efectivas,smallint,False,False,,,semanas efectivas
+PERIODO ACADÉMICO,periods,minutos_nominales_semana,integer,False,False,,,minutos nominales semana
+PERIODO ACADÉMICO,periods,minutos_maximos_semana,integer,True,False,,,horas máximas semana (minutos / 60)
+PERIODO ACADÉMICO,periods,aplicar_maximo,boolean,False,False,,,técnico política
+PERIODO ACADÉMICO,periods,umbral_reprobacion,"numeric(5,2)",True,False,,,técnico política
+PERIODO ACADÉMICO,periods,estado,varchar(20),False,False,,,estado
+PERMISO,permissions,id,varchar(36),False,True,chen_uuid7(),,id
+PERMISO,permissions,accion,varchar(80),False,False,,,accion
+PERMISO,permissions,recurso,varchar(80),False,False,,,recurso
+PERMISO,permissions,descripcion,text,False,False,'',,descripcion
+UNIVERSIDAD,universities,id,varchar(36),False,True,chen_uuid7(),,id
+UNIVERSIDAD,universities,nombre,varchar(200),False,False,,,nombre
+CAMPUS,campuses,id,varchar(36),False,True,chen_uuid7(),,id
+CAMPUS,campuses,universidad_id,varchar(36),False,False,,universities.id,universidad id
+CAMPUS,campuses,nombre,varchar(200),False,False,,,nombre
+CAMPUS,campuses,estado,varchar(20),False,False,'ACTIVO',,estado
+CARRERA,careers,id,varchar(36),False,True,chen_uuid7(),,id
+CARRERA,careers,anterior_id,varchar(36),True,False,,careers.id,sucede a
+CARRERA,careers,clave,varchar(40),False,False,,,clave
+CARRERA,careers,nombre,varchar(200),False,False,,,nombre
+CARRERA,careers,estado,varchar(20),False,False,'ACTIVO',,estado
+PLAN ESTUDIO,study_plans,id,varchar(36),False,True,chen_uuid7(),,id
+PLAN ESTUDIO,study_plans,carrera_id,varchar(36),False,False,,careers.id,carrera id
+PLAN ESTUDIO,study_plans,registrado_por_id,varchar(36),False,False,,users.id,registrado por id
+PLAN ESTUDIO,study_plans,nombre_oficial,varchar(250),False,False,,,nombre oficial
+PLAN ESTUDIO,study_plans,cantidad_semestres,smallint,False,False,,,cantidad semestres
+PLAN ESTUDIO,study_plans,creditos_totales,"numeric(10,2)",False,False,,,creditos totales
+PLAN ESTUDIO,study_plans,fecha_registro,date,False,False,,,fecha registro
+PLAN ESTUDIO,study_plans,estado,varchar(20),False,False,'ACTIVO',,estado
+SEMESTRE PLAN,curriculum_semesters,id,varchar(36),False,True,chen_uuid7(),,id
+SEMESTRE PLAN,curriculum_semesters,plan_id,varchar(36),False,False,,study_plans.id,plan id
+SEMESTRE PLAN,curriculum_semesters,numero,smallint,False,False,,,numero
+MATERIA,subjects,id,varchar(36),False,True,chen_uuid7(),,id
+MATERIA,subjects,nombre,varchar(200),False,False,,,nombre
+MATERIA,subjects,creditos,"numeric(10,2)",False,False,,,creditos
+MATERIA,subjects,estado,varchar(20),False,False,'ACTIVO',,estado
+ASIGNATURA PLAN,curriculum_subjects,id,varchar(36),False,True,chen_uuid7(),,id
+ASIGNATURA PLAN,curriculum_subjects,semestre_id,varchar(36),False,False,,curriculum_semesters.id,semestre id
+ASIGNATURA PLAN,curriculum_subjects,materia_id,varchar(36),False,False,,subjects.id,materia id
+ASIGNATURA PLAN,curriculum_subjects,estado,varchar(20),False,False,'ACTIVO',,estado
+GRUPO,groups,id,varchar(36),False,True,chen_uuid7(),,id
+GRUPO,groups,campus_id,varchar(36),False,False,,campuses.id,campus id
+GRUPO,groups,semestre_id,varchar(36),False,False,,curriculum_semesters.id,semestre id
+GRUPO,groups,periodo_id,varchar(36),False,False,,periods.id,periodo id
+GRUPO,groups,clave,varchar(40),False,False,,,clave
+GRUPO,groups,tipo,varchar(40),False,False,,,tipo
+GRUPO,groups,cupo,integer,False,False,,,cupo
+GRUPO,groups,estado,varchar(20),False,False,'ACTIVO',,estado
+PERIODO CAPTURA,capture_windows,id,varchar(36),False,True,chen_uuid7(),,id
+PERIODO CAPTURA,capture_windows,periodo_id,varchar(36),False,False,,periods.id,periodo id
+PERIODO CAPTURA,capture_windows,documento,varchar(20),False,False,,,documento
+PERIODO CAPTURA,capture_windows,fecha_apertura,timestamptz,False,False,,,fecha apertura
+PERIODO CAPTURA,capture_windows,fecha_cierre,timestamptz,False,False,,,fecha cierre
+PERIODO CAPTURA,capture_windows,estado,varchar(20),False,False,'ABIERTA',,estado
+CATEGORÍA DOCENTE,teacher_categories,id,varchar(36),False,True,chen_uuid7(),,id
+CATEGORÍA DOCENTE,teacher_categories,nombre,varchar(120),False,False,,,nombre
+CATEGORÍA DOCENTE,teacher_categories,nivel,varchar(80),False,False,,,nivel
+CATEGORÍA DOCENTE,teacher_categories,descripcion,text,False,False,'',,descripcion
+CATEGORÍA DOCENTE,teacher_categories,estado,varchar(20),False,False,'ACTIVO',,estado
+CATEGORÍA DOCENTE,teacher_categories,es_investigador,boolean,False,False,false,,es investigador
+DOCENTE,teachers,id,varchar(36),False,True,chen_uuid7(),,id
+DOCENTE,teachers,usuario_id,varchar(36),False,False,,users.id,usuario id
+DOCENTE,teachers,categoria_id,varchar(36),False,False,,teacher_categories.id,categoria id
+DOCENTE,teachers,fecha_ingreso,date,False,False,,,fecha ingreso
+GRADO ESTUDIO,degrees,id,varchar(36),False,True,chen_uuid7(),,id
+GRADO ESTUDIO,degrees,usuario_id,varchar(36),False,False,,users.id,usuario id
+GRADO ESTUDIO,degrees,nivel,varchar(80),False,False,,,nivel
+GRADO ESTUDIO,degrees,programa,varchar(200),False,False,,,programa
+GRADO ESTUDIO,degrees,area_disciplina,varchar(200),False,False,,,área disciplina
+GRADO ESTUDIO,degrees,institucion,varchar(200),False,False,,,institucion
+GRADO ESTUDIO,degrees,estatus,varchar(40),False,False,,,estatus
+GRADO ESTUDIO,degrees,fecha_obtencion,date,True,False,,,fecha obtencion
+GRADO ESTUDIO,degrees,es_maximo,boolean,False,False,false,,es maximo
+GRADO ESTUDIO,degrees,cedula_profesional,varchar(80),True,False,,,cédula profesional
+GRADO ESTUDIO,degrees,cedula_entregada,boolean,False,False,false,,cédula entregada
+GRADO ESTUDIO,degrees,certificado_entregado,boolean,False,False,false,,certificado entregado
+DISTINCIÓN,distinctions,id,varchar(36),False,True,chen_uuid7(),,id
+DISTINCIÓN,distinctions,docente_id,varchar(36),False,False,,teachers.id,docente id
+DISTINCIÓN,distinctions,tipo,varchar(120),False,False,,,tipo
+DISTINCIÓN,distinctions,nivel,varchar(80),False,False,,,nivel
+DISTINCIÓN,distinctions,fecha_dictamen,date,False,False,,,fecha dictamen
+DISTINCIÓN,distinctions,fecha_inicio,date,False,False,,,fecha inicio
+DISTINCIÓN,distinctions,fecha_fin,date,True,False,,,fecha fin
+ADSCRIPCIÓN DOCENTE,affiliations,id,varchar(36),False,True,chen_uuid7(),,id
+ADSCRIPCIÓN DOCENTE,affiliations,docente_id,varchar(36),False,False,,teachers.id,docente id
+ADSCRIPCIÓN DOCENTE,affiliations,carrera_id,varchar(36),False,False,,careers.id,carrera id
+ADSCRIPCIÓN DOCENTE,affiliations,fecha_inicio,date,False,False,,,fecha inicio
+ADSCRIPCIÓN DOCENTE,affiliations,fecha_fin,date,True,False,,,fecha fin
+ASIGNACIÓN MATERIA,teaching_assignments,id,varchar(36),False,True,chen_uuid7(),,id
+ASIGNACIÓN MATERIA,teaching_assignments,docente_id,varchar(36),False,False,,teachers.id,docente id
+ASIGNACIÓN MATERIA,teaching_assignments,materia_id,varchar(36),False,False,,subjects.id,materia id
+ASIGNACIÓN MATERIA,teaching_assignments,grupo_id,varchar(36),False,False,,groups.id,grupo id
+ASIGNACIÓN MATERIA,teaching_assignments,periodo_id,varchar(36),False,False,,periods.id,periodo id
+ASIGNACIÓN MATERIA,teaching_assignments,anterior_id,varchar(36),True,False,,teaching_assignments.id,sustituye a
+ASIGNACIÓN MATERIA,teaching_assignments,alumnos_inscritos,integer,False,False,,,alumnos inscritos
+ASIGNACIÓN MATERIA,teaching_assignments,horas_semana,"numeric(10,2)",False,False,,,horas semana
+ASIGNACIÓN MATERIA,teaching_assignments,fecha_inicio,date,False,False,,,fecha inicio
+ASIGNACIÓN MATERIA,teaching_assignments,fecha_fin,date,True,False,,,fecha fin
+ASIGNACIÓN MATERIA,teaching_assignments,estado,varchar(20),False,False,'ACTIVO',,estado
+ASIGNACIÓN MATERIA,teaching_assignments,motivo_cambio,text,True,False,,,motivo cambio
+SESIÓN,sessions,id,varchar(36),False,True,chen_uuid7(),,id
+SESIÓN,sessions,session_key,varchar(40),False,False,,django_session.session_key,puente técnico sesión Django
+SESIÓN,sessions,usuario_id,varchar(36),False,False,,users.id,usuario id
+SESIÓN,sessions,asignacion_rol_id,varchar(36),True,False,,role_assignments.id,activa
+SESIÓN,sessions,fecha_inicio,timestamptz,False,False,,,fecha inicio
+SESIÓN,sessions,fecha_fin,timestamptz,True,False,,,fecha fin
+SESIÓN,sessions,ip_origen,inet,True,False,,,ip origen
+SESIÓN,sessions,estado,varchar(20),False,False,'ACTIVA',,estado
+BITÁCORA,audit_events,id,varchar(36),False,True,chen_uuid7(),,id
+BITÁCORA,audit_events,usuario_id,varchar(36),False,False,,users.id,usuario id
+BITÁCORA,audit_events,fecha_hora,timestamptz,False,False,now(),,fecha hora
+BITÁCORA,audit_events,accion,varchar(80),False,False,,,accion
+BITÁCORA,audit_events,descripcion,text,False,False,,,descripcion
+BITÁCORA,audit_events,entidad_afectada,varchar(120),False,False,,,entidad afectada
+BITÁCORA,audit_events,campo_afectado,varchar(120),True,False,,,campo afectado
+BITÁCORA,audit_events,id_registro_afectado,varchar(128),False,False,,,id registro afectado
+BITÁCORA,audit_events,valor_anterior,jsonb,True,False,,,valor anterior
+BITÁCORA,audit_events,valor_nuevo,jsonb,True,False,,,valor nuevo
+NOTIFICACIÓN,notifications,id,varchar(36),False,True,chen_uuid7(),,id
+NOTIFICACIÓN,notifications,usuario_id,varchar(36),False,False,,users.id,usuario id
+NOTIFICACIÓN,notifications,mensaje,text,False,False,,,mensaje
+NOTIFICACIÓN,notifications,fecha,timestamptz,False,False,now(),,fecha
+NOTIFICACIÓN,notifications,leida,boolean,False,False,false,,leida
+NOTIFICACIÓN,notifications,modulo_origen,varchar(80),False,False,,,modulo origen
+RUBRO ACADÉMICO,rubrics,id,varchar(36),False,True,chen_uuid7(),,id
+RUBRO ACADÉMICO,rubrics,clave,varchar(40),False,False,,,clave
+RUBRO ACADÉMICO,rubrics,nombre,varchar(180),False,False,,,nombre
+RUBRO ACADÉMICO,rubrics,descripcion,text,False,False,'',,descripcion
+RUBRO ACADÉMICO,rubrics,eje,varchar(100),False,False,,,eje
+RUBRO ACADÉMICO,rubrics,estado,varchar(20),False,False,'ACTIVO',,estado
+ACTIVIDAD ACADÉMICA,activities,id,varchar(36),False,True,chen_uuid7(),,id
+ACTIVIDAD ACADÉMICA,activities,clave,varchar(40),False,False,,,clave
+ACTIVIDAD ACADÉMICA,activities,nombre,varchar(200),False,False,,,nombre
+ACTIVIDAD ACADÉMICA,activities,descripcion,text,False,False,'',,descripcion
+ACTIVIDAD ACADÉMICA,activities,estado,varchar(20),False,False,'ACTIVO',,estado
+CLASIFICACIÓN ACTIVIDAD,activity_classifications,id,varchar(36),False,True,chen_uuid7(),,id
+CLASIFICACIÓN ACTIVIDAD,activity_classifications,actividad_id,varchar(36),False,False,,activities.id,actividad id
+CLASIFICACIÓN ACTIVIDAD,activity_classifications,rubro_id,varchar(36),False,False,,rubrics.id,rubro id
+CLASIFICACIÓN ACTIVIDAD,activity_classifications,fecha_inicio,date,False,False,,,fecha inicio
+CLASIFICACIÓN ACTIVIDAD,activity_classifications,fecha_fin,date,True,False,,,fecha fin
+CONFIGURACIÓN RUBRO,rubric_configuration,id,varchar(36),False,True,chen_uuid7(),,id
+CONFIGURACIÓN RUBRO,rubric_configuration,periodo_id,varchar(36),False,False,,periods.id,periodo id
+CONFIGURACIÓN RUBRO,rubric_configuration,rubro_id,varchar(36),False,False,,rubrics.id,rubro id
+CONFIGURACIÓN RUBRO,rubric_configuration,en_plan,boolean,False,False,,,en plan
+CONFIGURACIÓN RUBRO,rubric_configuration,en_informe,boolean,False,False,,,en informe
+CONFIGURACIÓN RUBRO,rubric_configuration,orden_plan,integer,False,False,,,orden plan
+CONFIGURACIÓN RUBRO,rubric_configuration,orden_informe,integer,False,False,,,orden informe
+CONFIGURACIÓN RUBRO,rubric_configuration,obligatorio,boolean,False,False,,,obligatorio
+CONFIGURACIÓN RUBRO,rubric_configuration,estado,varchar(20),False,False,'ACTIVO',,estado
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,id,varchar(36),False,True,chen_uuid7(),,id
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,periodo_id,varchar(36),False,False,,periods.id,periodo id
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,actividad_id,varchar(36),False,False,,activities.id,actividad id
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,horas_asignadas,"numeric(10,2)",False,False,,,horas asignadas
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,peso,"numeric(12,4)",False,False,,,peso
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,obligatorio,boolean,False,False,,,obligatorio
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,en_plan,boolean,False,False,,,en plan
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,en_informe,boolean,False,False,,,en informe
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,orden,integer,False,False,,,orden
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,estado,varchar(20),False,False,'ACTIVO',,estado
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,fecha_inicio,date,False,False,,,fecha inicio
+CONFIGURACIÓN ACTIVIDAD,activity_configuration,fecha_fin,date,True,False,,,fecha fin
+DEFINICIÓN CAMPO,field_definitions,id,varchar(36),False,True,chen_uuid7(),,id
+DEFINICIÓN CAMPO,field_definitions,actividad_id,varchar(36),False,False,,activities.id,actividad id
+DEFINICIÓN CAMPO,field_definitions,nombre,varchar(180),False,False,,,nombre
+DEFINICIÓN CAMPO,field_definitions,tipo,varchar(40),False,False,,,tipo
+DEFINICIÓN CAMPO,field_definitions,obligatorio,boolean,False,False,,,obligatorio
+DEFINICIÓN CAMPO,field_definitions,orden,integer,False,False,,,orden
+DEFINICIÓN CAMPO,field_definitions,longitud_maxima,integer,True,False,,,longitud maxima
+DEFINICIÓN CAMPO,field_definitions,minimo,numeric,True,False,,,minimo
+DEFINICIÓN CAMPO,field_definitions,maximo,numeric,True,False,,,maximo
+DEFINICIÓN CAMPO,field_definitions,precision,smallint,True,False,,,precision
+DEFINICIÓN CAMPO,field_definitions,origen_datos,text,True,False,,,origen datos
+DEFINICIÓN CAMPO,field_definitions,clave_comparacion,varchar(100),True,False,,,clave comparacion
+DEFINICIÓN CAMPO,field_definitions,fecha_inicio,date,False,False,,,fecha inicio
+DEFINICIÓN CAMPO,field_definitions,fecha_fin,date,True,False,,,fecha fin
+OPCIÓN CAMPO,field_options,id,varchar(36),False,True,chen_uuid7(),,id
+OPCIÓN CAMPO,field_options,campo_id,varchar(36),False,False,,field_definitions.id,campo id
+OPCIÓN CAMPO,field_options,valor,text,False,False,,,valor
+OPCIÓN CAMPO,field_options,orden,integer,False,False,,,orden
+OPCIÓN CAMPO,field_options,fecha_inicio,date,False,False,,,fecha inicio
+OPCIÓN CAMPO,field_options,fecha_fin,date,True,False,,,fecha fin
+TIPO EVIDENCIA,evidence_types,id,varchar(36),False,True,chen_uuid7(),,id
+TIPO EVIDENCIA,evidence_types,nombre,varchar(120),False,False,,,nombre
+TIPO EVIDENCIA,evidence_types,descripcion,text,False,False,'',,descripcion
+TIPO EVIDENCIA,evidence_types,estado,varchar(20),False,False,'ACTIVO',,estado
+CATÁLOGO VERSIÓN,catalog_versions,id,varchar(36),False,True,chen_uuid7(),,id
+CATÁLOGO VERSIÓN,catalog_versions,periodo_id,varchar(36),False,False,,periods.id,refinamiento: ámbito del catálogo
+CATÁLOGO VERSIÓN,catalog_versions,version,integer,False,False,,,version
+CATÁLOGO VERSIÓN,catalog_versions,publicado_en,timestamptz,False,False,,,publicado en
+CATÁLOGO VERSIÓN,catalog_versions,estado,varchar(20),False,False,,,estado
+CATÁLOGO VERSIÓN,catalog_versions,contenido,jsonb,False,False,,,refinamiento: catálogo versionado
+DOCUMENTO DOCENTE,documents,id,varchar(36),False,True,chen_uuid7(),,id
+DOCUMENTO DOCENTE,documents,docente_id,varchar(36),False,False,,teachers.id,docente id
+DOCUMENTO DOCENTE,documents,periodo_id,varchar(36),False,False,,periods.id,periodo id
+DOCUMENTO DOCENTE,documents,tipo,varchar(20),False,False,,,discriminador de especialización
+DOCUMENTO DOCENTE,documents,fecha_creacion,timestamptz,False,False,now(),,fecha creacion
+DOCUMENTO DOCENTE,documents,ultima_modificacion,timestamptz,False,False,now(),,ultima modificacion
+DOCUMENTO DOCENTE,documents,fecha_envio,timestamptz,True,False,,,fecha envio
+DOCUMENTO DOCENTE,documents,fecha_aprobacion,timestamptz,True,False,,,fecha aprobacion
+DOCUMENTO DOCENTE,documents,estado,varchar(20),False,False,'BORRADOR',,estado
+CATÁLOGO SNAPSHOT,catalog_snapshots,id,varchar(36),False,True,chen_uuid7(),,id
+CATÁLOGO SNAPSHOT,catalog_snapshots,documento_id,varchar(36),False,False,,documents.id,documento id
+CATÁLOGO SNAPSHOT,catalog_snapshots,catalogo_version_id,varchar(36),False,False,,catalog_versions.id,catalogo version id
+CATÁLOGO SNAPSHOT,catalog_snapshots,version,integer,False,False,,,version
+CATÁLOGO SNAPSHOT,catalog_snapshots,publicado_en,timestamptz,False,False,,,publicado en
+CATÁLOGO SNAPSHOT,catalog_snapshots,obligatorio,boolean,False,False,,,obligatorio
+CATÁLOGO SNAPSHOT,catalog_snapshots,contenido,jsonb,False,False,,,refinamiento: copia congelada
+VERSIÓN DOCUMENTO,document_versions,documento_id,varchar(36),False,True,,documents.id,dueño identificante
+VERSIÓN DOCUMENTO,document_versions,numero,integer,False,True,,,número (clave parcial)
+VERSIÓN DOCUMENTO,document_versions,fecha_envio,timestamptz,False,False,,,fecha envio
+VERSIÓN DOCUMENTO,document_versions,contenido_congelado,jsonb,False,False,,,contenido congelado
+SECCIÓN DOCUMENTO,document_sections,id,varchar(36),False,True,chen_uuid7(),,id
+SECCIÓN DOCUMENTO,document_sections,documento_id,varchar(36),False,False,,documents.id,documento id
+SECCIÓN DOCUMENTO,document_sections,rubro_id,varchar(36),False,False,,rubrics.id,rubro id
+SECCIÓN DOCUMENTO,document_sections,estado,varchar(20),False,False,'PENDIENTE',,estado
+SECCIÓN DOCUMENTO,document_sections,confirmada_en,timestamptz,True,False,,,confirmada en
+PROYECTO,projects,id,varchar(36),False,True,chen_uuid7(),,id
+PROYECTO,projects,clave,varchar(80),False,False,,,clave
+PROYECTO,projects,nombre,varchar(250),False,False,,,nombre
+PROYECTO,projects,financiamiento,text,False,False,,,financiamiento
+PROYECTO,projects,fecha_inicio,date,False,False,,,fecha inicio
+PROYECTO,projects,fecha_fin,date,True,False,,,fecha fin
+REGISTRO ACTIVIDAD,activity_records,id,varchar(36),False,True,chen_uuid7(),,id
+REGISTRO ACTIVIDAD,activity_records,seccion_id,varchar(36),False,False,,document_sections.id,seccion id
+REGISTRO ACTIVIDAD,activity_records,actividad_id,varchar(36),False,False,,activities.id,actividad id
+REGISTRO ACTIVIDAD,activity_records,proyecto_id,varchar(36),True,False,,projects.id,proyecto id
+REGISTRO ACTIVIDAD,activity_records,origen_id,varchar(36),True,False,,activity_records.id,proviene de
+REGISTRO ACTIVIDAD,activity_records,fecha_captura,timestamptz,False,False,now(),,fecha captura
+VALOR CAMPO,field_values,id,varchar(36),False,True,chen_uuid7(),,id
+VALOR CAMPO,field_values,registro_id,varchar(36),False,False,,activity_records.id,registro id
+VALOR CAMPO,field_values,campo_id,varchar(36),False,False,,field_definitions.id,campo id
+VALOR CAMPO,field_values,valor,jsonb,False,False,,,valor
+EVIDENCIA,evidence,id,varchar(36),False,True,chen_uuid7(),,id
+EVIDENCIA,evidence,registro_id,varchar(36),False,False,,activity_records.id,registro id
+EVIDENCIA,evidence,tipo_id,varchar(36),False,False,,evidence_types.id,tipo id
+EVIDENCIA,evidence,nombre_archivo,varchar(255),False,False,,,nombre archivo
+EVIDENCIA,evidence,tipo_mime,varchar(120),False,False,,,tipo mime
+EVIDENCIA,evidence,tamano_bytes,bigint,False,False,,,tamaño kb (bytes / 1024)
+EVIDENCIA,evidence,ruta,text,False,False,,,ruta
+EVIDENCIA,evidence,fecha_carga,timestamptz,False,False,now(),,fecha carga
+REVISIÓN,reviews,id,varchar(36),False,True,chen_uuid7(),,id
+REVISIÓN,reviews,documento_id,varchar(36),False,False,,documents.id,documento id
+REVISIÓN,reviews,version_numero,integer,False,False,,,refinamiento: versión revisada
+REVISIÓN,reviews,asignacion_rol_id,varchar(36),False,False,,role_assignments.id,asignacion rol id
+REVISIÓN,reviews,fecha,timestamptz,False,False,now(),,fecha
+REVISIÓN,reviews,resultado,varchar(30),False,False,,,resultado
+REVISIÓN,reviews,comentario_general,text,False,False,'',,comentario general
+OBSERVACIÓN,observations,id,varchar(36),False,True,chen_uuid7(),,id
+OBSERVACIÓN,observations,revision_id,varchar(36),False,False,,reviews.id,revision id
+OBSERVACIÓN,observations,registro_id,varchar(36),False,False,,activity_records.id,registro id
+OBSERVACIÓN,observations,texto,text,False,False,,,texto
+OBSERVACIÓN,observations,fecha,timestamptz,False,False,now(),,fecha
+OBSERVACIÓN,observations,atendida,boolean,False,False,false,,atendida
+PLAN DE TRABAJO,work_plans,documento_id,varchar(36),False,True,,documents.id,PK heredada Documento
+PLAN DE TRABAJO,work_plans,revision,integer,False,False,1,,revision
+PLAN DE TRABAJO,work_plans,observaciones,text,False,False,'',,observaciones
+INFORME ACTIVIDAD,activity_reports,documento_id,varchar(36),False,True,,documents.id,PK heredada Documento
+INFORME ACTIVIDAD,activity_reports,plan_documento_id,varchar(36),False,False,,work_plans.documento_id,da seguimiento a
+INFORME ACTIVIDAD,activity_reports,plan_version_numero,integer,False,False,,,refinamiento: versión aprobada exacta
+INFORME ACTIVIDAD,activity_reports,seccion_actual,varchar(80),True,False,,,seccion actual
+CURSO IMPARTIDO,course_results,id,varchar(36),False,True,chen_uuid7(),,id
+CURSO IMPARTIDO,course_results,informe_id,varchar(36),False,False,,activity_reports.documento_id,informe id
+CURSO IMPARTIDO,course_results,asignacion_id,varchar(36),False,False,,teaching_assignments.id,asignacion id
+CURSO IMPARTIDO,course_results,alumnos_aprobados,integer,False,False,,,alumnos aprobados
+CURSO IMPARTIDO,course_results,justificacion,text,False,False,'',,justificacion
+CURSO IMPARTIDO,course_results,inscritos_snapshot,integer,False,False,,,refinamiento: denominador histórico
+CONSULTA REGISTRADA,registered_queries,id,varchar(36),False,True,chen_uuid7(),,id
+CONSULTA REGISTRADA,registered_queries,validada_por_id,varchar(36),False,False,,users.id,validada por id
+CONSULTA REGISTRADA,registered_queries,nombre_vista,varchar(200),False,False,,,nombre vista
+CONSULTA REGISTRADA,registered_queries,fecha_validacion,timestamptz,False,False,,,fecha validacion
+INDICADOR,indicators,id,varchar(36),False,True,chen_uuid7(),,id
+INDICADOR,indicators,consulta_id,varchar(36),False,False,,registered_queries.id,consulta id
+INDICADOR,indicators,clave,varchar(80),False,False,,,clave
+INDICADOR,indicators,nombre,varchar(200),False,False,,,nombre
+INDICADOR,indicators,descripcion,text,False,False,'',,descripcion
+INDICADOR,indicators,unidad,varchar(80),False,False,,,unidad
+INDICADOR,indicators,tipo_resultado,varchar(80),False,False,,,tipo resultado
+INDICADOR,indicators,confidencialidad,varchar(80),False,False,,,confidencialidad
+INDICADOR,indicators,activo,boolean,False,False,true,,activo
+PANEL,panels,id,varchar(36),False,True,chen_uuid7(),,id
+PANEL,panels,propietario_id,varchar(36),False,False,,users.id,propietario id
+PANEL,panels,nombre,varchar(200),False,False,,,nombre
+PANEL,panels,ambito,varchar(80),False,False,,,ambito
+PANEL,panels,predeterminado,boolean,False,False,false,,predeterminado
+,career_campuses,id,varchar(36),False,True,chen_uuid7(),,id
+,career_campuses,carrera_id,varchar(36),False,False,,careers.id,carrera id
+,career_campuses,campus_id,varchar(36),False,False,,campuses.id,campus id
+,role_permissions,id,varchar(36),False,True,chen_uuid7(),,id
+,role_permissions,rol_id,varchar(36),False,False,,roles.id,rol id
+,role_permissions,permiso_id,varchar(36),False,False,,permissions.id,permiso id
+,activity_evidence_types,id,varchar(36),False,True,chen_uuid7(),,id
+,activity_evidence_types,actividad_id,varchar(36),False,False,,activities.id,actividad id
+,activity_evidence_types,tipo_evidencia_id,varchar(36),False,False,,evidence_types.id,tipo evidencia id
+,activity_evidence_types,obligatorio,boolean,False,False,,,obligatorio
+,selected_options,id,varchar(36),False,True,chen_uuid7(),,id
+,selected_options,valor_id,varchar(36),False,False,,field_values.id,valor id
+,selected_options,opcion_id,varchar(36),False,False,,field_options.id,opcion id
+,panel_indicators,id,varchar(36),False,True,chen_uuid7(),,id
+,panel_indicators,panel_id,varchar(36),False,False,,panels.id,panel id
+,panel_indicators,indicador_id,varchar(36),False,False,,indicators.id,indicador id
+,panel_indicators,orden,integer,False,False,,,orden
+,panel_roles,id,varchar(36),False,True,chen_uuid7(),,id
+,panel_roles,panel_id,varchar(36),False,False,,panels.id,panel id
+,panel_roles,rol_id,varchar(36),False,False,,roles.id,rol id
+,query_parameters,consulta_id,varchar(36),False,True,,registered_queries.id,consulta id
+,query_parameters,nombre,varchar(120),False,True,,,nombre
+,query_parameters,posicion,integer,False,True,0,,posicion
+,query_parameters,valor,jsonb,False,False,,,valor

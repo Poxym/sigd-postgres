@@ -1,2691 +1,3876 @@
 {
-  "version": 1,
-  "idPolicy": "string",
+  "source": {
+    "file": "SIGD_Modelo_ER_Chen-V2.pdf",
+    "sha256": "2e2d36f0894eb35051fb6535304a35d2358a90447b14e46ea33a12355d25866a",
+    "pages": 8,
+    "entities": 48
+  },
+  "system": {
+    "repository": "Poxym/sigd-sistema",
+    "commit": "caf82b1cea515dde98820d5b0dd2b71686c097d7",
+    "identity_owner": "Django",
+    "schema": "public"
+  },
   "tables": [
     {
-      "name": "universities",
-      "label": "Universidad",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": []
-    },
-    {
-      "name": "campuses",
-      "label": "Campus",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "university_id",
-          "type": "text",
-          "required": true,
-          "ref": "universities"
-        },
-        {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "active",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "code"
-        ]
-      ]
-    },
-    {
-      "name": "careers",
-      "label": "Carrera",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "campus_id",
-          "type": "text",
-          "required": true,
-          "ref": "campuses"
-        },
-        {
-          "name": "predecessor_id",
-          "type": "text",
-          "required": false,
-          "ref": "careers"
-        },
-        {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "active",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "code"
-        ]
-      ]
-    },
-    {
-      "name": "study_plans",
-      "label": "Plan de estudio",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "career_id",
-          "type": "text",
-          "required": true,
-          "ref": "careers"
-        },
-        {
-          "name": "created_by",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "semesters",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "registered_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "active",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": []
-    },
-    {
-      "name": "curriculum_semesters",
-      "label": "Semestre del plan",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "study_plan_id",
-          "type": "text",
-          "required": true,
-          "ref": "study_plans"
-        },
-        {
-          "name": "number",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "study_plan_id",
-          "number"
-        ]
-      ]
-    },
-    {
-      "name": "subjects",
-      "label": "Materia",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "credits",
-          "type": "numeric",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "active",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "code"
-        ]
-      ]
-    },
-    {
-      "name": "curriculum_subjects",
-      "label": "Asignatura del plan",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "semester_id",
-          "type": "text",
-          "required": true,
-          "ref": "curriculum_semesters"
-        },
-        {
-          "name": "subject_id",
-          "type": "text",
-          "required": true,
-          "ref": "subjects"
-        }
-      ],
-      "unique": [
-        [
-          "semester_id",
-          "subject_id"
-        ]
-      ]
-    },
-    {
-      "name": "periods",
-      "label": "Periodo académico",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "start",
-          "type": "date",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "end",
-          "type": "date",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "effective_weeks",
-          "type": "numeric",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "nominal_weekly_minutes",
-          "type": "numeric",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "maximum_weekly_minutes",
-          "type": "numeric",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "enforce_maximum",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "rejection_threshold",
-          "type": "numeric",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "state",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "catalog_id",
-          "type": "text",
-          "required": false,
-          "ref": "catalog_versions"
-        }
-      ],
-      "unique": [
-        [
-          "code"
-        ]
-      ]
-    },
-    {
-      "name": "capture_windows",
-      "label": "Periodo de captura",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "period_id",
-          "type": "text",
-          "required": true,
-          "ref": "periods"
-        },
-        {
-          "name": "kind",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "opens_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "closes_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "enabled",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "period_id",
-          "kind"
-        ]
-      ]
-    },
-    {
-      "name": "groups",
-      "label": "Grupo",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "period_id",
-          "type": "text",
-          "required": true,
-          "ref": "periods"
-        },
-        {
-          "name": "campus_id",
-          "type": "text",
-          "required": true,
-          "ref": "campuses"
-        },
-        {
-          "name": "semester_id",
-          "type": "text",
-          "required": false,
-          "ref": "curriculum_semesters"
-        },
-        {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "kind",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "capacity",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "period_id",
-          "campus_id",
-          "code"
-        ]
-      ]
-    },
-    {
-      "name": "course_offerings",
-      "label": "Oferta grupo materia",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "group_id",
-          "type": "text",
-          "required": true,
-          "ref": "groups"
-        },
-        {
-          "name": "subject_id",
-          "type": "text",
-          "required": true,
-          "ref": "subjects"
-        }
-      ],
-      "unique": [
-        [
-          "group_id",
-          "subject_id"
-        ]
-      ]
-    },
-    {
-      "name": "teaching_assignments",
-      "label": "Asignación docente",
-      "group": "Estructura",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "offering_id",
-          "type": "text",
-          "required": true,
-          "ref": "course_offerings"
-        },
-        {
-          "name": "teacher_id",
-          "type": "text",
-          "required": true,
-          "ref": "teachers"
-        },
-        {
-          "name": "previous_id",
-          "type": "text",
-          "required": false,
-          "ref": "teaching_assignments"
-        },
-        {
-          "name": "start",
-          "type": "date",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "end",
-          "type": "date",
-          "required": false,
-          "ref": null
-        },
-        {
-          "name": "weekly_minutes",
-          "type": "numeric",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "students",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "change_reason",
-          "type": "text",
-          "required": false,
-          "ref": null
-        }
-      ],
-      "unique": []
-    },
-    {
       "name": "users",
-      "label": "Usuario",
-      "group": "Identidad",
+      "entity": "USUARIO",
+      "page": 3,
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "password",
+          "type": "varchar(128)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave de acceso (hash)"
+        },
+        {
+          "name": "last_login",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "técnico Django"
         },
         {
           "name": "auth_uid",
-          "type": "text",
-          "required": false,
-          "ref": null
+          "type": "varchar(128)",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "técnico proveedor"
         },
         {
-          "name": "employee_number",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "numero_empleado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "número empleado"
         },
         {
-          "name": "first_name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "nombres",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre.nombres"
         },
         {
-          "name": "last_name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "primer_apellido",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre.primer apellido"
         },
         {
-          "name": "second_last_name",
-          "type": "text",
-          "required": false,
-          "ref": null
+          "name": "segundo_apellido",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre.segundo apellido"
         },
         {
-          "name": "email",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "correo",
+          "type": "varchar(254)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "correo institucional"
         },
         {
-          "name": "active",
+          "name": "is_active",
           "type": "boolean",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        },
+        {
+          "name": "is_staff",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "técnico Django"
+        },
+        {
+          "name": "is_superuser",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "técnico Django"
         }
       ],
       "unique": [
         [
-          "employee_number"
+          "numero_empleado"
         ],
         [
-          "email"
+          "correo"
         ],
         [
           "auth_uid"
         ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "roles",
+      "entity": "ROL",
+      "page": 3,
+      "managed_by": "django",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "codigo",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave técnica"
+        },
+        {
+          "name": "nombre",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
+        },
+        {
+          "name": "activo",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [
+        [
+          "codigo"
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "role_assignments",
+      "entity": "ASIGNACIÓN ROL",
+      "page": 3,
+      "managed_by": "django",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "inicio",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
+        },
+        {
+          "name": "fin",
+          "type": "date",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
+        },
+        {
+          "name": "campus_id",
+          "type": "varchar(36)",
+          "nullable": true,
+          "default": null,
+          "ref": "campuses.id",
+          "pk": false,
+          "source": "campus id"
+        },
+        {
+          "name": "carrera_id",
+          "type": "varchar(36)",
+          "nullable": true,
+          "default": null,
+          "ref": "careers.id",
+          "pk": false,
+          "source": "carrera id"
+        },
+        {
+          "name": "usuario_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "usuario id"
+        },
+        {
+          "name": "rol_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "roles.id",
+          "pk": false,
+          "source": "rol id"
+        }
+      ],
+      "unique": [],
+      "checks": []
+    },
+    {
+      "name": "periods",
+      "entity": "PERIODO ACADÉMICO",
+      "page": 4,
+      "managed_by": "django",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "clave",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "identificador visible Django"
+        },
+        {
+          "name": "inicio",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
+        },
+        {
+          "name": "fin",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
+        },
+        {
+          "name": "semanas_efectivas",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "semanas efectivas"
+        },
+        {
+          "name": "minutos_nominales_semana",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "minutos nominales semana"
+        },
+        {
+          "name": "minutos_maximos_semana",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "horas máximas semana (minutos / 60)"
+        },
+        {
+          "name": "aplicar_maximo",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "técnico política"
+        },
+        {
+          "name": "umbral_reprobacion",
+          "type": "numeric(5,2)",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "técnico política"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [
+        [
+          "clave"
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "permissions",
+      "entity": "PERMISO",
+      "page": 3,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "accion",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "accion"
+        },
+        {
+          "name": "recurso",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "recurso"
+        },
+        {
+          "name": "descripcion",
+          "type": "text",
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "descripcion"
+        }
+      ],
+      "unique": [
+        [
+          "accion",
+          "recurso"
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "universities",
+      "entity": "UNIVERSIDAD",
+      "page": 4,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "nombre",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
+        }
+      ],
+      "unique": [],
+      "checks": []
+    },
+    {
+      "name": "campuses",
+      "entity": "CAMPUS",
+      "page": 4,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "universidad_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "universities.id",
+          "pk": false,
+          "source": "universidad id"
+        },
+        {
+          "name": "nombre",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [],
+      "checks": []
+    },
+    {
+      "name": "careers",
+      "entity": "CARRERA",
+      "page": 4,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "anterior_id",
+          "type": "varchar(36)",
+          "nullable": true,
+          "default": null,
+          "ref": "careers.id",
+          "pk": false,
+          "source": "sucede a"
+        },
+        {
+          "name": "clave",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave"
+        },
+        {
+          "name": "nombre",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [
+        [
+          "clave"
+        ]
+      ],
+      "checks": [
+        "anterior_id IS NULL OR anterior_id<>id"
       ]
     },
     {
-      "name": "employee_history",
-      "label": "Historial de número",
-      "group": "Identidad",
+      "name": "study_plans",
+      "entity": "PLAN ESTUDIO",
+      "page": 4,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "user_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "carrera_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "careers.id",
+          "pk": false,
+          "source": "carrera id"
         },
         {
-          "name": "employee_number",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "registrado_por_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "registrado por id"
         },
         {
-          "name": "start",
+          "name": "nombre_oficial",
+          "type": "varchar(250)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre oficial"
+        },
+        {
+          "name": "cantidad_semestres",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "cantidad semestres"
+        },
+        {
+          "name": "creditos_totales",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "creditos totales"
+        },
+        {
+          "name": "fecha_registro",
           "type": "date",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha registro"
         },
         {
-          "name": "end",
-          "type": "date",
-          "required": false,
-          "ref": null
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
         }
       ],
-      "unique": []
+      "unique": [],
+      "checks": [
+        "cantidad_semestres>0",
+        "creditos_totales>=0"
+      ]
     },
     {
-      "name": "degrees",
-      "label": "Grado de estudios",
-      "group": "Identidad",
+      "name": "curriculum_semesters",
+      "entity": "SEMESTRE PLAN",
+      "page": 4,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "user_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "plan_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "study_plans.id",
+          "pk": false,
+          "source": "plan id"
         },
         {
-          "name": "level",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "program",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "institution",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "obtained_on",
-          "type": "date",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "license",
-          "type": "text",
-          "required": false,
-          "ref": null
-        },
-        {
-          "name": "official",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "maximum",
-          "type": "boolean",
-          "required": true,
-          "ref": null
+          "name": "numero",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "numero"
         }
       ],
-      "unique": []
+      "unique": [
+        [
+          "plan_id",
+          "numero"
+        ]
+      ],
+      "checks": [
+        "numero>0"
+      ]
+    },
+    {
+      "name": "subjects",
+      "entity": "MATERIA",
+      "page": 4,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "nombre",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
+        },
+        {
+          "name": "creditos",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "creditos"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [],
+      "checks": [
+        "creditos>=0"
+      ]
+    },
+    {
+      "name": "curriculum_subjects",
+      "entity": "ASIGNATURA PLAN",
+      "page": 4,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "semestre_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "curriculum_semesters.id",
+          "pk": false,
+          "source": "semestre id"
+        },
+        {
+          "name": "materia_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "subjects.id",
+          "pk": false,
+          "source": "materia id"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [
+        [
+          "semestre_id",
+          "materia_id"
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "groups",
+      "entity": "GRUPO",
+      "page": 4,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "campus_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "campuses.id",
+          "pk": false,
+          "source": "campus id"
+        },
+        {
+          "name": "semestre_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "curriculum_semesters.id",
+          "pk": false,
+          "source": "semestre id"
+        },
+        {
+          "name": "periodo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "periods.id",
+          "pk": false,
+          "source": "periodo id"
+        },
+        {
+          "name": "clave",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave"
+        },
+        {
+          "name": "tipo",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "tipo"
+        },
+        {
+          "name": "cupo",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "cupo"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [
+        [
+          "periodo_id",
+          "campus_id",
+          "clave"
+        ]
+      ],
+      "checks": [
+        "cupo>=0"
+      ]
+    },
+    {
+      "name": "capture_windows",
+      "entity": "PERIODO CAPTURA",
+      "page": 4,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "periodo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "periods.id",
+          "pk": false,
+          "source": "periodo id"
+        },
+        {
+          "name": "documento",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "documento"
+        },
+        {
+          "name": "fecha_apertura",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha apertura"
+        },
+        {
+          "name": "fecha_cierre",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha cierre"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ABIERTA'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [
+        [
+          "periodo_id",
+          "documento"
+        ]
+      ],
+      "checks": [
+        "documento IN ('PLAN','INFORME')",
+        "fecha_cierre>fecha_apertura"
+      ]
     },
     {
       "name": "teacher_categories",
-      "label": "Categoría docente",
-      "group": "Identidad",
+      "entity": "CATEGORÍA DOCENTE",
+      "page": 3,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "nombre",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
         },
         {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "nivel",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nivel"
         },
         {
-          "name": "level",
+          "name": "descripcion",
           "type": "text",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "descripcion"
         },
         {
-          "name": "researcher",
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        },
+        {
+          "name": "es_investigador",
           "type": "boolean",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "active",
-          "type": "boolean",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "false",
+          "ref": null,
+          "pk": false,
+          "source": "es investigador"
         }
       ],
-      "unique": [
-        [
-          "code"
-        ]
-      ]
+      "unique": [],
+      "checks": []
     },
     {
       "name": "teachers",
-      "label": "Docente",
-      "group": "Identidad",
+      "entity": "DOCENTE",
+      "page": 3,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "user_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "usuario_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "usuario id"
         },
         {
-          "name": "category_id",
-          "type": "text",
-          "required": true,
-          "ref": "teacher_categories"
+          "name": "categoria_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "teacher_categories.id",
+          "pk": false,
+          "source": "categoria id"
         },
         {
-          "name": "joined_on",
+          "name": "fecha_ingreso",
           "type": "date",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha ingreso"
         }
       ],
       "unique": [
         [
-          "user_id"
+          "usuario_id"
         ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "degrees",
+      "entity": "GRADO ESTUDIO",
+      "page": 3,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "usuario_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "usuario id"
+        },
+        {
+          "name": "nivel",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nivel"
+        },
+        {
+          "name": "programa",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "programa"
+        },
+        {
+          "name": "area_disciplina",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "área disciplina"
+        },
+        {
+          "name": "institucion",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "institucion"
+        },
+        {
+          "name": "estatus",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "estatus"
+        },
+        {
+          "name": "fecha_obtencion",
+          "type": "date",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha obtencion"
+        },
+        {
+          "name": "es_maximo",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false",
+          "ref": null,
+          "pk": false,
+          "source": "es maximo"
+        },
+        {
+          "name": "cedula_profesional",
+          "type": "varchar(80)",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "cédula profesional"
+        },
+        {
+          "name": "cedula_entregada",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false",
+          "ref": null,
+          "pk": false,
+          "source": "cédula entregada"
+        },
+        {
+          "name": "certificado_entregado",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false",
+          "ref": null,
+          "pk": false,
+          "source": "certificado entregado"
+        }
+      ],
+      "unique": [],
+      "checks": []
+    },
+    {
+      "name": "distinctions",
+      "entity": "DISTINCIÓN",
+      "page": 3,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "docente_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "teachers.id",
+          "pk": false,
+          "source": "docente id"
+        },
+        {
+          "name": "tipo",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "tipo"
+        },
+        {
+          "name": "nivel",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nivel"
+        },
+        {
+          "name": "fecha_dictamen",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha dictamen"
+        },
+        {
+          "name": "fecha_inicio",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
+        },
+        {
+          "name": "fecha_fin",
+          "type": "date",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
+        }
+      ],
+      "unique": [],
+      "checks": [
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio"
       ]
     },
     {
       "name": "affiliations",
-      "label": "Adscripción docente",
-      "group": "Identidad",
+      "entity": "ADSCRIPCIÓN DOCENTE",
+      "page": 3,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "teacher_id",
-          "type": "text",
-          "required": true,
-          "ref": "teachers"
+          "name": "docente_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "teachers.id",
+          "pk": false,
+          "source": "docente id"
         },
         {
-          "name": "career_id",
-          "type": "text",
-          "required": true,
-          "ref": "careers"
+          "name": "carrera_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "careers.id",
+          "pk": false,
+          "source": "carrera id"
         },
         {
-          "name": "start",
+          "name": "fecha_inicio",
           "type": "date",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
         },
         {
-          "name": "end",
+          "name": "fecha_fin",
           "type": "date",
-          "required": false,
-          "ref": null
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
         }
       ],
-      "unique": []
+      "unique": [],
+      "checks": [
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio"
+      ]
     },
     {
-      "name": "distinctions",
-      "label": "Distinción",
-      "group": "Identidad",
+      "name": "teaching_assignments",
+      "entity": "ASIGNACIÓN MATERIA",
+      "page": 4,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "teacher_id",
-          "type": "text",
-          "required": true,
-          "ref": "teachers"
+          "name": "docente_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "teachers.id",
+          "pk": false,
+          "source": "docente id"
         },
         {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "materia_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "subjects.id",
+          "pk": false,
+          "source": "materia id"
         },
         {
-          "name": "level",
-          "type": "text",
-          "required": false,
-          "ref": null
+          "name": "grupo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "groups.id",
+          "pk": false,
+          "source": "grupo id"
         },
         {
-          "name": "start",
+          "name": "periodo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "periods.id",
+          "pk": false,
+          "source": "periodo id"
+        },
+        {
+          "name": "anterior_id",
+          "type": "varchar(36)",
+          "nullable": true,
+          "default": null,
+          "ref": "teaching_assignments.id",
+          "pk": false,
+          "source": "sustituye a"
+        },
+        {
+          "name": "alumnos_inscritos",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "alumnos inscritos"
+        },
+        {
+          "name": "horas_semana",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "horas semana"
+        },
+        {
+          "name": "fecha_inicio",
           "type": "date",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
         },
         {
-          "name": "end",
+          "name": "fecha_fin",
           "type": "date",
-          "required": false,
-          "ref": null
-        }
-      ],
-      "unique": []
-    },
-    {
-      "name": "roles",
-      "label": "Rol",
-      "group": "Seguridad",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
         },
         {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
         },
         {
-          "name": "name",
+          "name": "motivo_cambio",
           "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "active",
-          "type": "boolean",
-          "required": true,
-          "ref": null
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "motivo cambio"
         }
       ],
       "unique": [
         [
-          "code"
+          "anterior_id"
         ]
+      ],
+      "checks": [
+        "alumnos_inscritos>=0",
+        "horas_semana>=0",
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio",
+        "anterior_id IS NULL OR anterior_id<>id"
       ]
     },
     {
-      "name": "permissions",
-      "label": "Permiso",
-      "group": "Seguridad",
+      "name": "sessions",
+      "entity": "SESIÓN",
+      "page": 3,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "resource",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "session_key",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": "django_session.session_key",
+          "pk": false,
+          "source": "puente técnico sesión Django"
         },
         {
-          "name": "action",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "usuario_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "usuario id"
+        },
+        {
+          "name": "asignacion_rol_id",
+          "type": "varchar(36)",
+          "nullable": true,
+          "default": null,
+          "ref": "role_assignments.id",
+          "pk": false,
+          "source": "activa"
+        },
+        {
+          "name": "fecha_inicio",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
+        },
+        {
+          "name": "fecha_fin",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
+        },
+        {
+          "name": "ip_origen",
+          "type": "inet",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "ip origen"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVA'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
         }
       ],
       "unique": [
         [
-          "resource",
-          "action"
+          "session_key"
         ]
+      ],
+      "checks": [
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio"
       ]
-    },
-    {
-      "name": "role_permissions",
-      "label": "Rol permiso",
-      "group": "Seguridad",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "role_id",
-          "type": "text",
-          "required": true,
-          "ref": "roles"
-        },
-        {
-          "name": "permission_id",
-          "type": "text",
-          "required": true,
-          "ref": "permissions"
-        }
-      ],
-      "unique": [
-        [
-          "role_id",
-          "permission_id"
-        ]
-      ]
-    },
-    {
-      "name": "role_assignments",
-      "label": "Asignación de rol",
-      "group": "Seguridad",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "user_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "role_id",
-          "type": "text",
-          "required": true,
-          "ref": "roles"
-        },
-        {
-          "name": "campus_id",
-          "type": "text",
-          "required": false,
-          "ref": "campuses"
-        },
-        {
-          "name": "career_id",
-          "type": "text",
-          "required": false,
-          "ref": "careers"
-        },
-        {
-          "name": "start",
-          "type": "date",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "end",
-          "type": "date",
-          "required": false,
-          "ref": null
-        }
-      ],
-      "unique": []
-    },
-    {
-      "name": "approval_delegations",
-      "label": "Delegación temporal",
-      "group": "Seguridad",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "career_id",
-          "type": "text",
-          "required": true,
-          "ref": "careers"
-        },
-        {
-          "name": "user_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "assigned_by",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "start",
-          "type": "date",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "end",
-          "type": "date",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "reason",
-          "type": "text",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": []
     },
     {
       "name": "audit_events",
-      "label": "Bitácora",
-      "group": "Seguridad",
+      "entity": "BITÁCORA",
+      "page": 3,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "actor_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "usuario_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "usuario id"
         },
         {
-          "name": "at",
+          "name": "fecha_hora",
           "type": "timestamptz",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "pk": false,
+          "source": "fecha hora"
         },
         {
-          "name": "action",
+          "name": "accion",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "accion"
+        },
+        {
+          "name": "descripcion",
           "type": "text",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "descripcion"
         },
         {
-          "name": "entity",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "entidad_afectada",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "entidad afectada"
         },
         {
-          "name": "record_id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "campo_afectado",
+          "type": "varchar(120)",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "campo afectado"
         },
         {
-          "name": "before",
+          "name": "id_registro_afectado",
+          "type": "varchar(128)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "id registro afectado"
+        },
+        {
+          "name": "valor_anterior",
           "type": "jsonb",
-          "required": false,
-          "ref": null
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "valor anterior"
         },
         {
-          "name": "after",
+          "name": "valor_nuevo",
           "type": "jsonb",
-          "required": false,
-          "ref": null
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "valor nuevo"
         }
       ],
-      "unique": []
+      "unique": [],
+      "checks": []
     },
     {
       "name": "notifications",
-      "label": "Notificación",
-      "group": "Seguridad",
+      "entity": "NOTIFICACIÓN",
+      "page": 3,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "user_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "usuario_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "usuario id"
         },
         {
-          "name": "document_id",
+          "name": "mensaje",
           "type": "text",
-          "required": false,
-          "ref": "documents"
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "mensaje"
         },
         {
-          "name": "at",
+          "name": "fecha",
           "type": "timestamptz",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "pk": false,
+          "source": "fecha"
         },
         {
-          "name": "title",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "leida",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false",
+          "ref": null,
+          "pk": false,
+          "source": "leida"
         },
         {
-          "name": "body",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "read_at",
-          "type": "timestamptz",
-          "required": false,
-          "ref": null
+          "name": "modulo_origen",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "modulo origen"
         }
       ],
-      "unique": []
+      "unique": [],
+      "checks": []
     },
     {
       "name": "rubrics",
-      "label": "Rubro académico",
-      "group": "Catálogos",
+      "entity": "RUBRO ACADÉMICO",
+      "page": 5,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "clave",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave"
         },
         {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "nombre",
+          "type": "varchar(180)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
         },
         {
-          "name": "axis",
+          "name": "descripcion",
           "type": "text",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "descripcion"
         },
         {
-          "name": "active",
-          "type": "boolean",
-          "required": true,
-          "ref": null
+          "name": "eje",
+          "type": "varchar(100)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "eje"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
         }
       ],
       "unique": [
         [
-          "code"
+          "clave"
         ]
-      ]
+      ],
+      "checks": []
     },
     {
       "name": "activities",
-      "label": "Actividad académica",
-      "group": "Catálogos",
+      "entity": "ACTIVIDAD ACADÉMICA",
+      "page": 5,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "clave",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave"
         },
         {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "nombre",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
         },
         {
-          "name": "active",
-          "type": "boolean",
-          "required": true,
-          "ref": null
+          "name": "descripcion",
+          "type": "text",
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "descripcion"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
         }
       ],
       "unique": [
         [
-          "code"
+          "clave"
         ]
-      ]
+      ],
+      "checks": []
     },
     {
       "name": "activity_classifications",
-      "label": "Clasificación vigente",
-      "group": "Catálogos",
+      "entity": "CLASIFICACIÓN ACTIVIDAD",
+      "page": 5,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "activity_id",
-          "type": "text",
-          "required": true,
-          "ref": "activities"
+          "name": "actividad_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activities.id",
+          "pk": false,
+          "source": "actividad id"
         },
         {
-          "name": "rubric_id",
-          "type": "text",
-          "required": true,
-          "ref": "rubrics"
+          "name": "rubro_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "rubrics.id",
+          "pk": false,
+          "source": "rubro id"
         },
         {
-          "name": "start",
+          "name": "fecha_inicio",
           "type": "date",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
         },
         {
-          "name": "end",
+          "name": "fecha_fin",
           "type": "date",
-          "required": false,
-          "ref": null
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
         }
       ],
-      "unique": []
-    },
-    {
-      "name": "field_definitions",
-      "label": "Definición de campo",
-      "group": "Catálogos",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "activity_id",
-          "type": "text",
-          "required": true,
-          "ref": "activities"
-        },
-        {
-          "name": "key",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "label",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "type",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "required",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "position",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "constraints",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "comparison_key",
-          "type": "text",
-          "required": false,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "activity_id",
-          "key"
-        ]
-      ]
-    },
-    {
-      "name": "field_options",
-      "label": "Opción de campo",
-      "group": "Catálogos",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "field_id",
-          "type": "text",
-          "required": true,
-          "ref": "field_definitions"
-        },
-        {
-          "name": "value",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "label",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "position",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "field_id",
-          "value"
-        ]
-      ]
-    },
-    {
-      "name": "evidence_types",
-      "label": "Tipo de evidencia",
-      "group": "Catálogos",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "mime_types",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "max_bytes",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "code"
-        ]
-      ]
-    },
-    {
-      "name": "activity_evidence_types",
-      "label": "Evidencia requerida",
-      "group": "Catálogos",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "activity_id",
-          "type": "text",
-          "required": true,
-          "ref": "activities"
-        },
-        {
-          "name": "evidence_type_id",
-          "type": "text",
-          "required": true,
-          "ref": "evidence_types"
-        },
-        {
-          "name": "required",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "activity_id",
-          "evidence_type_id"
-        ]
-      ]
-    },
-    {
-      "name": "catalog_versions",
-      "label": "Versión de catálogo",
-      "group": "Catálogos",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "period_id",
-          "type": "text",
-          "required": true,
-          "ref": "periods"
-        },
-        {
-          "name": "version",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "published_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "published_by",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "content",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "period_id",
-          "version"
-        ]
+      "unique": [],
+      "checks": [
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio"
       ]
     },
     {
       "name": "rubric_configuration",
-      "label": "Configuración de rubro",
-      "group": "Catálogos",
+      "entity": "CONFIGURACIÓN RUBRO",
+      "page": 5,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "catalog_id",
-          "type": "text",
-          "required": true,
-          "ref": "catalog_versions"
+          "name": "periodo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "periods.id",
+          "pk": false,
+          "source": "periodo id"
         },
         {
-          "name": "rubric_id",
-          "type": "text",
-          "required": true,
-          "ref": "rubrics"
+          "name": "rubro_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "rubrics.id",
+          "pk": false,
+          "source": "rubro id"
         },
         {
-          "name": "in_plan",
+          "name": "en_plan",
           "type": "boolean",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "en plan"
         },
         {
-          "name": "in_report",
+          "name": "en_informe",
           "type": "boolean",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "en informe"
         },
         {
-          "name": "required",
-          "type": "boolean",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "position",
+          "name": "orden_plan",
           "type": "integer",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "orden plan"
+        },
+        {
+          "name": "orden_informe",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "orden informe"
+        },
+        {
+          "name": "obligatorio",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "obligatorio"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
         }
       ],
       "unique": [
         [
-          "catalog_id",
-          "rubric_id"
+          "periodo_id",
+          "rubro_id"
         ]
+      ],
+      "checks": [
+        "orden_plan>=0",
+        "orden_informe>=0"
       ]
     },
     {
       "name": "activity_configuration",
-      "label": "Configuración de actividad",
-      "group": "Catálogos",
+      "entity": "CONFIGURACIÓN ACTIVIDAD",
+      "page": 5,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "configuration_id",
-          "type": "text",
-          "required": true,
-          "ref": "rubric_configuration"
+          "name": "periodo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "periods.id",
+          "pk": false,
+          "source": "periodo id"
         },
         {
-          "name": "activity_id",
-          "type": "text",
-          "required": true,
-          "ref": "activities"
+          "name": "actividad_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activities.id",
+          "pk": false,
+          "source": "actividad id"
         },
         {
-          "name": "calculation",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "horas_asignadas",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "horas asignadas"
         },
         {
-          "name": "parameters",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
+          "name": "peso",
+          "type": "numeric(12,4)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "peso"
         },
         {
-          "name": "required",
+          "name": "obligatorio",
           "type": "boolean",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "obligatorio"
         },
         {
-          "name": "position",
+          "name": "en_plan",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "en plan"
+        },
+        {
+          "name": "en_informe",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "en informe"
+        },
+        {
+          "name": "orden",
           "type": "integer",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "orden"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        },
+        {
+          "name": "fecha_inicio",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
+        },
+        {
+          "name": "fecha_fin",
+          "type": "date",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
         }
       ],
       "unique": [
         [
-          "configuration_id",
-          "activity_id"
+          "periodo_id",
+          "actividad_id",
+          "fecha_inicio"
         ]
+      ],
+      "checks": [
+        "horas_asignadas>=0",
+        "peso>=0",
+        "orden>=0",
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio"
       ]
     },
     {
-      "name": "projects",
-      "label": "Proyecto",
-      "group": "Documentos",
+      "name": "field_definitions",
+      "entity": "DEFINICIÓN CAMPO",
+      "page": 5,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "actividad_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activities.id",
+          "pk": false,
+          "source": "actividad id"
         },
         {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "nombre",
+          "type": "varchar(180)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
         },
         {
-          "name": "funding",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "tipo",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "tipo"
         },
         {
-          "name": "start",
+          "name": "obligatorio",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "obligatorio"
+        },
+        {
+          "name": "orden",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "orden"
+        },
+        {
+          "name": "longitud_maxima",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "longitud maxima"
+        },
+        {
+          "name": "minimo",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "minimo"
+        },
+        {
+          "name": "maximo",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "maximo"
+        },
+        {
+          "name": "precision",
+          "type": "smallint",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "precision"
+        },
+        {
+          "name": "origen_datos",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "origen datos"
+        },
+        {
+          "name": "clave_comparacion",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave comparacion"
+        },
+        {
+          "name": "fecha_inicio",
           "type": "date",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
         },
         {
-          "name": "end",
+          "name": "fecha_fin",
           "type": "date",
-          "required": false,
-          "ref": null
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
         }
       ],
-      "unique": [
-        [
-          "code"
-        ]
+      "unique": [],
+      "checks": [
+        "orden>=0",
+        "longitud_maxima IS NULL OR longitud_maxima>0",
+        "precision IS NULL OR precision>=0",
+        "minimo IS NULL OR maximo IS NULL OR minimo<=maximo",
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio"
       ]
     },
     {
-      "name": "documents",
-      "label": "Documento docente",
-      "group": "Documentos",
+      "name": "field_options",
+      "entity": "OPCIÓN CAMPO",
+      "page": 5,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "teacher_id",
-          "type": "text",
-          "required": true,
-          "ref": "teachers"
+          "name": "campo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "field_definitions.id",
+          "pk": false,
+          "source": "campo id"
         },
         {
-          "name": "period_id",
+          "name": "valor",
           "type": "text",
-          "required": true,
-          "ref": "periods"
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "valor"
         },
         {
-          "name": "career_id",
-          "type": "text",
-          "required": true,
-          "ref": "careers"
+          "name": "orden",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "orden"
         },
         {
-          "name": "catalog_id",
-          "type": "text",
-          "required": true,
-          "ref": "catalog_versions"
+          "name": "fecha_inicio",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
         },
         {
-          "name": "kind",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "fecha_fin",
+          "type": "date",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
+        }
+      ],
+      "unique": [],
+      "checks": [
+        "orden>=0",
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio"
+      ]
+    },
+    {
+      "name": "evidence_types",
+      "entity": "TIPO EVIDENCIA",
+      "page": 5,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "state",
+          "name": "nombre",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
+        },
+        {
+          "name": "descripcion",
           "type": "text",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "descripcion"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'ACTIVO'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [],
+      "checks": []
+    },
+    {
+      "name": "catalog_versions",
+      "entity": "CATÁLOGO VERSIÓN",
+      "page": 6,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "periodo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "periods.id",
+          "pk": false,
+          "source": "refinamiento: ámbito del catálogo"
         },
         {
           "name": "version",
           "type": "integer",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "version"
         },
         {
-          "name": "revision",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "created_at",
+          "name": "publicado_en",
           "type": "timestamptz",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "publicado en"
         },
         {
-          "name": "updated_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "estado"
         },
         {
-          "name": "submitted_at",
-          "type": "timestamptz",
-          "required": false,
-          "ref": null
-        },
-        {
-          "name": "approved_at",
-          "type": "timestamptz",
-          "required": false,
-          "ref": null
-        },
-        {
-          "name": "content",
+          "name": "contenido",
           "type": "jsonb",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "refinamiento: catálogo versionado"
         }
       ],
       "unique": [
         [
-          "teacher_id",
-          "period_id",
-          "kind"
+          "periodo_id",
+          "version"
         ]
+      ],
+      "checks": [
+        "version>0"
       ]
     },
     {
-      "name": "work_plans",
-      "label": "Plan de trabajo",
-      "group": "Documentos",
+      "name": "documents",
+      "entity": "DOCUMENTO DOCENTE",
+      "page": 6,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "document_id",
-          "type": "text",
-          "required": true,
-          "ref": "documents"
+          "name": "docente_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "teachers.id",
+          "pk": false,
+          "source": "docente id"
         },
         {
-          "name": "submitted_version",
+          "name": "periodo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "periods.id",
+          "pk": false,
+          "source": "periodo id"
+        },
+        {
+          "name": "tipo",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "discriminador de especialización"
+        },
+        {
+          "name": "fecha_creacion",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "pk": false,
+          "source": "fecha creacion"
+        },
+        {
+          "name": "ultima_modificacion",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "pk": false,
+          "source": "ultima modificacion"
+        },
+        {
+          "name": "fecha_envio",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha envio"
+        },
+        {
+          "name": "fecha_aprobacion",
+          "type": "timestamptz",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha aprobacion"
+        },
+        {
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'BORRADOR'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
+        }
+      ],
+      "unique": [
+        [
+          "docente_id",
+          "periodo_id",
+          "tipo"
+        ]
+      ],
+      "checks": [
+        "tipo IN ('PLAN','INFORME')",
+        "estado IN ('BORRADOR','ENVIADO','DEVUELTO','APROBADO')",
+        "ultima_modificacion>=fecha_creacion"
+      ]
+    },
+    {
+      "name": "catalog_snapshots",
+      "entity": "CATÁLOGO SNAPSHOT",
+      "page": 6,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "documento_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "documents.id",
+          "pk": false,
+          "source": "documento id"
+        },
+        {
+          "name": "catalogo_version_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "catalog_versions.id",
+          "pk": false,
+          "source": "catalogo version id"
+        },
+        {
+          "name": "version",
           "type": "integer",
-          "required": false,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "version"
+        },
+        {
+          "name": "publicado_en",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "publicado en"
+        },
+        {
+          "name": "obligatorio",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "obligatorio"
+        },
+        {
+          "name": "contenido",
+          "type": "jsonb",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "refinamiento: copia congelada"
         }
       ],
       "unique": [
         [
-          "document_id"
+          "documento_id"
         ]
+      ],
+      "checks": [
+        "version>0"
       ]
     },
     {
-      "name": "activity_reports",
-      "label": "Informe de actividades",
-      "group": "Documentos",
+      "name": "document_versions",
+      "entity": "VERSIÓN DOCUMENTO",
+      "page": 6,
+      "managed_by": "chen",
       "columns": [
         {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "documento_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "documents.id",
+          "pk": true,
+          "source": "dueño identificante"
         },
         {
-          "name": "document_id",
-          "type": "text",
-          "required": true,
-          "ref": "documents"
+          "name": "numero",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": true,
+          "source": "número (clave parcial)"
         },
         {
-          "name": "plan_document_id",
-          "type": "text",
-          "required": true,
-          "ref": "documents"
+          "name": "fecha_envio",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha envio"
         },
         {
-          "name": "plan_version_id",
-          "type": "text",
-          "required": true,
-          "ref": "document_versions"
-        },
-        {
-          "name": "current_section",
-          "type": "text",
-          "required": false,
-          "ref": null
+          "name": "contenido_congelado",
+          "type": "jsonb",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "contenido congelado"
         }
       ],
-      "unique": [
-        [
-          "document_id"
-        ]
+      "unique": [],
+      "checks": [
+        "numero>0"
       ]
     },
     {
       "name": "document_sections",
-      "label": "Sección del documento",
-      "group": "Documentos",
+      "entity": "SECCIÓN DOCUMENTO",
+      "page": 6,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "document_id",
-          "type": "text",
-          "required": true,
-          "ref": "documents"
+          "name": "documento_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "documents.id",
+          "pk": false,
+          "source": "documento id"
         },
         {
-          "name": "rubric_id",
-          "type": "text",
-          "required": true,
-          "ref": "rubrics"
+          "name": "rubro_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "rubrics.id",
+          "pk": false,
+          "source": "rubro id"
         },
         {
-          "name": "state",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "estado",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'PENDIENTE'",
+          "ref": null,
+          "pk": false,
+          "source": "estado"
         },
         {
-          "name": "confirmed_at",
+          "name": "confirmada_en",
           "type": "timestamptz",
-          "required": false,
-          "ref": null
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "confirmada en"
         }
       ],
       "unique": [
         [
-          "document_id",
-          "rubric_id"
+          "documento_id",
+          "rubro_id"
         ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "projects",
+      "entity": "PROYECTO",
+      "page": 6,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "clave",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave"
+        },
+        {
+          "name": "nombre",
+          "type": "varchar(250)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
+        },
+        {
+          "name": "financiamiento",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "financiamiento"
+        },
+        {
+          "name": "fecha_inicio",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha inicio"
+        },
+        {
+          "name": "fecha_fin",
+          "type": "date",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha fin"
+        }
+      ],
+      "unique": [
+        [
+          "clave"
+        ]
+      ],
+      "checks": [
+        "fecha_fin IS NULL OR fecha_fin>=fecha_inicio"
       ]
     },
     {
       "name": "activity_records",
-      "label": "Registro de actividad",
-      "group": "Documentos",
+      "entity": "REGISTRO ACTIVIDAD",
+      "page": 6,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "section_id",
-          "type": "text",
-          "required": true,
-          "ref": "document_sections"
+          "name": "seccion_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "document_sections.id",
+          "pk": false,
+          "source": "seccion id"
         },
         {
-          "name": "activity_id",
-          "type": "text",
-          "required": true,
-          "ref": "activities"
+          "name": "actividad_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activities.id",
+          "pk": false,
+          "source": "actividad id"
         },
         {
-          "name": "project_id",
-          "type": "text",
-          "required": false,
-          "ref": "projects"
+          "name": "proyecto_id",
+          "type": "varchar(36)",
+          "nullable": true,
+          "default": null,
+          "ref": "projects.id",
+          "pk": false,
+          "source": "proyecto id"
         },
         {
-          "name": "origin_id",
-          "type": "text",
-          "required": false,
-          "ref": "activity_records"
+          "name": "origen_id",
+          "type": "varchar(36)",
+          "nullable": true,
+          "default": null,
+          "ref": "activity_records.id",
+          "pk": false,
+          "source": "proviene de"
         },
         {
-          "name": "weekly_minutes",
-          "type": "numeric",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "values",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
+          "name": "fecha_captura",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "pk": false,
+          "source": "fecha captura"
         }
       ],
-      "unique": []
+      "unique": [],
+      "checks": [
+        "origen_id IS NULL OR origen_id<>id"
+      ]
     },
     {
       "name": "field_values",
-      "label": "Valor de campo",
-      "group": "Documentos",
+      "entity": "VALOR CAMPO",
+      "page": 6,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "record_id",
-          "type": "text",
-          "required": true,
-          "ref": "activity_records"
+          "name": "registro_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activity_records.id",
+          "pk": false,
+          "source": "registro id"
         },
         {
-          "name": "field_id",
-          "type": "text",
-          "required": true,
-          "ref": "field_definitions"
+          "name": "campo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "field_definitions.id",
+          "pk": false,
+          "source": "campo id"
         },
         {
-          "name": "value",
+          "name": "valor",
           "type": "jsonb",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "valor"
         }
       ],
       "unique": [
         [
-          "record_id",
-          "field_id"
+          "registro_id",
+          "campo_id"
         ]
-      ]
-    },
-    {
-      "name": "selected_options",
-      "label": "Selección múltiple",
-      "group": "Documentos",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "value_id",
-          "type": "text",
-          "required": true,
-          "ref": "field_values"
-        },
-        {
-          "name": "option_id",
-          "type": "text",
-          "required": true,
-          "ref": "field_options"
-        }
       ],
-      "unique": [
-        [
-          "value_id",
-          "option_id"
-        ]
-      ]
-    },
-    {
-      "name": "course_results",
-      "label": "Resultado de curso",
-      "group": "Documentos",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "document_id",
-          "type": "text",
-          "required": true,
-          "ref": "documents"
-        },
-        {
-          "name": "assignment_id",
-          "type": "text",
-          "required": true,
-          "ref": "teaching_assignments"
-        },
-        {
-          "name": "enrolled",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "passed",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "justification",
-          "type": "text",
-          "required": false,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "document_id",
-          "assignment_id"
-        ]
-      ]
+      "checks": []
     },
     {
       "name": "evidence",
-      "label": "Evidencia",
-      "group": "Documentos",
+      "entity": "EVIDENCIA",
+      "page": 6,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "registro_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activity_records.id",
+          "pk": false,
+          "source": "registro id"
+        },
+        {
+          "name": "tipo_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "evidence_types.id",
+          "pk": false,
+          "source": "tipo id"
+        },
+        {
+          "name": "nombre_archivo",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre archivo"
+        },
+        {
+          "name": "tipo_mime",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "tipo mime"
+        },
+        {
+          "name": "tamano_bytes",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "tamaño kb (bytes / 1024)"
+        },
+        {
+          "name": "ruta",
           "type": "text",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "ruta"
         },
         {
-          "name": "document_id",
-          "type": "text",
-          "required": true,
-          "ref": "documents"
-        },
-        {
-          "name": "record_id",
-          "type": "text",
-          "required": false,
-          "ref": "activity_records"
-        },
-        {
-          "name": "type_id",
-          "type": "text",
-          "required": true,
-          "ref": "evidence_types"
-        },
-        {
-          "name": "uploaded_by",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "filename",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "mime",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "bytes",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "sha256",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "storage_path",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "uploaded_at",
+          "name": "fecha_carga",
           "type": "timestamptz",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "pk": false,
+          "source": "fecha carga"
         }
       ],
-      "unique": []
-    },
-    {
-      "name": "document_versions",
-      "label": "Versión inmutable",
-      "group": "Revisión",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "document_id",
-          "type": "text",
-          "required": true,
-          "ref": "documents"
-        },
-        {
-          "name": "number",
-          "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "event",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "actor_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "content",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "digest",
-          "type": "text",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "document_id",
-          "number"
-        ]
+      "unique": [],
+      "checks": [
+        "tamano_bytes>0"
       ]
     },
     {
       "name": "reviews",
-      "label": "Revisión de versión",
-      "group": "Revisión",
+      "entity": "REVISIÓN",
+      "page": 6,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "document_id",
-          "type": "text",
-          "required": true,
-          "ref": "documents"
+          "name": "documento_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "documents.id",
+          "pk": false,
+          "source": "documento id"
         },
         {
-          "name": "version_id",
-          "type": "text",
-          "required": true,
-          "ref": "document_versions"
+          "name": "version_numero",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "refinamiento: versión revisada"
         },
         {
-          "name": "reviewer_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "asignacion_rol_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "role_assignments.id",
+          "pk": false,
+          "source": "asignacion rol id"
         },
         {
-          "name": "result",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "comment",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "at",
+          "name": "fecha",
           "type": "timestamptz",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "pk": false,
+          "source": "fecha"
+        },
+        {
+          "name": "resultado",
+          "type": "varchar(30)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "resultado"
+        },
+        {
+          "name": "comentario_general",
+          "type": "text",
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "comentario general"
         }
       ],
-      "unique": []
-    },
-    {
-      "name": "review_visits",
-      "label": "Sección revisada",
-      "group": "Revisión",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "version_id",
-          "type": "text",
-          "required": true,
-          "ref": "document_versions"
-        },
-        {
-          "name": "reviewer_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "section_key",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": [
-        [
-          "version_id",
-          "reviewer_id",
-          "section_key"
-        ]
+      "unique": [],
+      "checks": [
+        "resultado IN ('APROBADO','DEVUELTO')"
       ]
     },
     {
       "name": "observations",
-      "label": "Observación",
-      "group": "Revisión",
+      "entity": "OBSERVACIÓN",
+      "page": 6,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "review_id",
-          "type": "text",
-          "required": true,
-          "ref": "reviews"
+          "name": "revision_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "reviews.id",
+          "pk": false,
+          "source": "revision id"
         },
         {
-          "name": "section_key",
-          "type": "text",
-          "required": false,
-          "ref": null
+          "name": "registro_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activity_records.id",
+          "pk": false,
+          "source": "registro id"
         },
         {
-          "name": "record_id",
+          "name": "texto",
           "type": "text",
-          "required": false,
-          "ref": "activity_records"
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "texto"
         },
         {
-          "name": "text",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "resolved_at",
+          "name": "fecha",
           "type": "timestamptz",
-          "required": false,
-          "ref": null
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "pk": false,
+          "source": "fecha"
+        },
+        {
+          "name": "atendida",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false",
+          "ref": null,
+          "pk": false,
+          "source": "atendida"
         }
       ],
-      "unique": []
+      "unique": [],
+      "checks": []
     },
     {
-      "name": "idempotency_keys",
-      "label": "Solicitud idempotente",
-      "group": "Revisión",
+      "name": "work_plans",
+      "entity": "PLAN DE TRABAJO",
+      "page": 7,
+      "managed_by": "chen",
       "columns": [
         {
-          "name": "id",
+          "name": "documento_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "documents.id",
+          "pk": true,
+          "source": "PK heredada Documento"
+        },
+        {
+          "name": "revision",
+          "type": "integer",
+          "nullable": false,
+          "default": "1",
+          "ref": null,
+          "pk": false,
+          "source": "revision"
+        },
+        {
+          "name": "observaciones",
           "type": "text",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "observaciones"
+        }
+      ],
+      "unique": [],
+      "checks": [
+        "revision>0"
+      ]
+    },
+    {
+      "name": "activity_reports",
+      "entity": "INFORME ACTIVIDAD",
+      "page": 7,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "documento_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "documents.id",
+          "pk": true,
+          "source": "PK heredada Documento"
         },
         {
-          "name": "actor_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "plan_documento_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "work_plans.documento_id",
+          "pk": false,
+          "source": "da seguimiento a"
         },
         {
-          "name": "request_key",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "plan_version_numero",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "refinamiento: versión aprobada exacta"
         },
         {
-          "name": "request_hash",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "response",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "created_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
+          "name": "seccion_actual",
+          "type": "varchar(80)",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "seccion actual"
         }
       ],
       "unique": [
         [
-          "actor_id",
-          "request_key"
+          "plan_documento_id"
         ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "course_results",
+      "entity": "CURSO IMPARTIDO",
+      "page": 7,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "informe_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activity_reports.documento_id",
+          "pk": false,
+          "source": "informe id"
+        },
+        {
+          "name": "asignacion_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "teaching_assignments.id",
+          "pk": false,
+          "source": "asignacion id"
+        },
+        {
+          "name": "alumnos_aprobados",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "alumnos aprobados"
+        },
+        {
+          "name": "justificacion",
+          "type": "text",
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "justificacion"
+        },
+        {
+          "name": "inscritos_snapshot",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "refinamiento: denominador histórico"
+        }
+      ],
+      "unique": [
+        [
+          "informe_id",
+          "asignacion_id"
+        ]
+      ],
+      "checks": [
+        "alumnos_aprobados>=0",
+        "inscritos_snapshot>=0",
+        "alumnos_aprobados<=inscritos_snapshot"
       ]
+    },
+    {
+      "name": "registered_queries",
+      "entity": "CONSULTA REGISTRADA",
+      "page": 8,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "validada_por_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "validada por id"
+        },
+        {
+          "name": "nombre_vista",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre vista"
+        },
+        {
+          "name": "fecha_validacion",
+          "type": "timestamptz",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "fecha validacion"
+        }
+      ],
+      "unique": [],
+      "checks": []
     },
     {
       "name": "indicators",
-      "label": "Indicador registrado",
-      "group": "Reportes",
+      "entity": "INDICADOR",
+      "page": 8,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "code",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "consulta_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "registered_queries.id",
+          "pk": false,
+          "source": "consulta id"
         },
         {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "clave",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "clave"
         },
         {
-          "name": "unit",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "nombre",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
         },
         {
-          "name": "handler",
+          "name": "descripcion",
           "type": "text",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "''",
+          "ref": null,
+          "pk": false,
+          "source": "descripcion"
         },
         {
-          "name": "confidentiality",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "unidad",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "unidad"
         },
         {
-          "name": "active",
+          "name": "tipo_resultado",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "tipo resultado"
+        },
+        {
+          "name": "confidencialidad",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "confidencialidad"
+        },
+        {
+          "name": "activo",
           "type": "boolean",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "true",
+          "ref": null,
+          "pk": false,
+          "source": "activo"
         }
       ],
       "unique": [
         [
-          "code"
+          "clave"
         ]
-      ]
+      ],
+      "checks": []
     },
     {
       "name": "panels",
-      "label": "Panel",
-      "group": "Reportes",
+      "entity": "PANEL",
+      "page": 8,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "owner_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "propietario_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "users.id",
+          "pk": false,
+          "source": "propietario id"
         },
         {
-          "name": "name",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "nombre",
+          "type": "varchar(200)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "nombre"
         },
         {
-          "name": "scope",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "ambito",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "ambito"
         },
         {
-          "name": "default_panel",
+          "name": "predeterminado",
           "type": "boolean",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "false",
+          "ref": null,
+          "pk": false,
+          "source": "predeterminado"
         }
       ],
-      "unique": []
+      "unique": [],
+      "checks": []
+    },
+    {
+      "name": "career_campuses",
+      "entity": null,
+      "page": 4,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "carrera_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "careers.id",
+          "pk": false,
+          "source": "carrera id"
+        },
+        {
+          "name": "campus_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "campuses.id",
+          "pk": false,
+          "source": "campus id"
+        }
+      ],
+      "unique": [
+        [
+          "carrera_id",
+          "campus_id"
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "role_permissions",
+      "entity": null,
+      "page": 3,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "rol_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "roles.id",
+          "pk": false,
+          "source": "rol id"
+        },
+        {
+          "name": "permiso_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "permissions.id",
+          "pk": false,
+          "source": "permiso id"
+        }
+      ],
+      "unique": [
+        [
+          "rol_id",
+          "permiso_id"
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "activity_evidence_types",
+      "entity": null,
+      "page": 5,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "actividad_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "activities.id",
+          "pk": false,
+          "source": "actividad id"
+        },
+        {
+          "name": "tipo_evidencia_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "evidence_types.id",
+          "pk": false,
+          "source": "tipo evidencia id"
+        },
+        {
+          "name": "obligatorio",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "obligatorio"
+        }
+      ],
+      "unique": [
+        [
+          "actividad_id",
+          "tipo_evidencia_id"
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "name": "selected_options",
+      "entity": null,
+      "page": 6,
+      "managed_by": "chen",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
+        },
+        {
+          "name": "valor_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "field_values.id",
+          "pk": false,
+          "source": "valor id"
+        },
+        {
+          "name": "opcion_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "field_options.id",
+          "pk": false,
+          "source": "opcion id"
+        }
+      ],
+      "unique": [
+        [
+          "valor_id",
+          "opcion_id"
+        ]
+      ],
+      "checks": []
     },
     {
       "name": "panel_indicators",
-      "label": "Indicador en panel",
-      "group": "Reportes",
+      "entity": null,
+      "page": 8,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
           "name": "panel_id",
-          "type": "text",
-          "required": true,
-          "ref": "panels"
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "panels.id",
+          "pk": false,
+          "source": "panel id"
         },
         {
-          "name": "indicator_id",
-          "type": "text",
-          "required": true,
-          "ref": "indicators"
+          "name": "indicador_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "indicators.id",
+          "pk": false,
+          "source": "indicador id"
         },
         {
-          "name": "position",
+          "name": "orden",
           "type": "integer",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "filters",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "orden"
         }
       ],
       "unique": [
         [
           "panel_id",
-          "indicator_id"
+          "indicador_id"
         ]
+      ],
+      "checks": [
+        "orden>=0"
       ]
     },
     {
-      "name": "credentials",
-      "label": "Credencial local",
-      "group": "Seguridad",
+      "name": "panel_roles",
+      "entity": null,
+      "page": 8,
+      "managed_by": "chen",
       "columns": [
         {
           "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": "chen_uuid7()",
+          "ref": null,
+          "pk": true,
+          "source": "id"
         },
         {
-          "name": "user_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "panel_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "panels.id",
+          "pk": false,
+          "source": "panel id"
         },
         {
-          "name": "password_hash",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "must_change",
-          "type": "boolean",
-          "required": true,
-          "ref": null
+          "name": "rol_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "roles.id",
+          "pk": false,
+          "source": "rol id"
         }
       ],
       "unique": [
         [
-          "user_id"
+          "panel_id",
+          "rol_id"
         ]
-      ]
-    },
-    {
-      "name": "sessions",
-      "label": "Sesión",
-      "group": "Seguridad",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "user_id",
-          "type": "text",
-          "required": true,
-          "ref": "users"
-        },
-        {
-          "name": "token_hash",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "created_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "expires_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "revoked_at",
-          "type": "timestamptz",
-          "required": false,
-          "ref": null
-        }
       ],
-      "unique": [
-        [
-          "token_hash"
-        ]
-      ]
+      "checks": []
     },
     {
-      "name": "change_requests",
-      "label": "Solicitud de cambio",
-      "group": "Catálogos",
+      "name": "query_parameters",
+      "entity": null,
+      "page": 8,
+      "managed_by": "chen",
       "columns": [
         {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
+          "name": "consulta_id",
+          "type": "varchar(36)",
+          "nullable": false,
+          "default": null,
+          "ref": "registered_queries.id",
+          "pk": true,
+          "source": "consulta id"
         },
         {
-          "name": "requested_by",
-          "type": "text",
-          "required": true,
-          "ref": "users"
+          "name": "nombre",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": true,
+          "source": "nombre"
         },
         {
-          "name": "authorized_by",
-          "type": "text",
-          "required": false,
-          "ref": "users"
-        },
-        {
-          "name": "state",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "effective_on",
-          "type": "date",
-          "required": false,
-          "ref": null
-        },
-        {
-          "name": "content",
-          "type": "jsonb",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "created_at",
-          "type": "timestamptz",
-          "required": true,
-          "ref": null
-        }
-      ],
-      "unique": []
-    },
-    {
-      "name": "system_settings",
-      "label": "Configuración del sistema",
-      "group": "Catálogos",
-      "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "required": true,
-          "ref": null
-        },
-        {
-          "name": "revision",
+          "name": "posicion",
           "type": "integer",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": "0",
+          "ref": null,
+          "pk": true,
+          "source": "posicion"
         },
         {
-          "name": "content",
+          "name": "valor",
           "type": "jsonb",
-          "required": true,
-          "ref": null
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "pk": false,
+          "source": "valor"
         }
       ],
-      "unique": []
+      "unique": [],
+      "checks": [
+        "posicion>=0"
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "entity": "USUARIO",
+      "attribute": "nombre",
+      "mapping": "nombres + primer_apellido + segundo_apellido (compuesto)"
+    },
+    {
+      "entity": "DOCENTE",
+      "attribute": "horas semana",
+      "mapping": "chen_docente_carga.horas_semana, SUM de asignaciones vigentes"
+    },
+    {
+      "entity": "PERIODO ACADÉMICO",
+      "attribute": "año inicio",
+      "mapping": "periods.anio_inicio, generado desde inicio"
+    },
+    {
+      "entity": "PERIODO ACADÉMICO",
+      "attribute": "ciclo",
+      "mapping": "periods.ciclo, ampliación nullable para la API actual"
+    },
+    {
+      "entity": "PERIODO ACADÉMICO",
+      "attribute": "nombre",
+      "mapping": "chen_periodos.nombre; clave existente es el nombre visible contractual"
+    },
+    {
+      "entity": "ASIGNACIÓN ROL",
+      "attribute": "estado, alcance, número oficio",
+      "mapping": "chen_asignaciones_rol.estado_vigencia, alcance generado, numero_oficio"
+    },
+    {
+      "entity": "ROL",
+      "attribute": "descripción, es único",
+      "mapping": "roles.descripcion, es_unico"
+    },
+    {
+      "entity": "CONFIGURACIÓN RUBRO",
+      "attribute": "letra",
+      "mapping": "chen_configuracion_rubro.letra, derivada del orden (A-Z cuando aplica)"
+    },
+    {
+      "entity": "PLAN DE TRABAJO",
+      "attribute": "versión, versión enviada",
+      "mapping": "chen_plan_versiones, MAX(numero) de la entidad débil"
+    },
+    {
+      "entity": "CURSO IMPARTIDO",
+      "attribute": "reprobados, porcentaje reprobación",
+      "mapping": "chen_resultados_curso, usando inscritos_snapshot; NULL si denominador cero"
+    },
+    {
+      "entity": "INFORME ACTIVIDAD",
+      "attribute": "reprobación global",
+      "mapping": "chen_reprobacion_informe, ponderada por inscritos"
+    },
+    {
+      "entity": "INFORME ACTIVIDAD",
+      "attribute": "porcentaje avance",
+      "mapping": "derivado; fórmula institucional no definida en Chen; no se inventa columna de captura"
+    },
+    {
+      "entity": "CONSULTA REGISTRADA",
+      "attribute": "parámetros",
+      "mapping": "query_parameters, atributo multivaluado normalizado"
+    },
+    {
+      "entity": "EVIDENCIA",
+      "attribute": "tamaño kb",
+      "mapping": "tamano_bytes / 1024.0; unidad explícita"
     }
   ]
 }

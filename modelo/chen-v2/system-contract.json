@@ -1,0 +1,16 @@
+{
+  "commit": "caf82b1cea515dde98820d5b0dd2b71686c097d7",
+  "files": {
+    "backend/apps/identidad/models.py": "f20d3e313839e9c6638be969255bcc29c1c316cf3755e083172e266b5bdd3192",
+    "backend/apps/estructura/models.py": "d46dd0b606d438a330dbb8b76f976d39747d331f6865a48850b73107ece1dda0",
+    "backend/apps/core/models.py": "28221fac7ebb507cb2fc0658961b9da17d4e9a47d837149b910740afa30f26bb",
+    "backend/apps/core/ids.py": "8bcd0c49c9096fd96d445bc9284bbf1faf09d6953f39539bac193e843f1b2523",
+    "backend/apps/identidad/migrations/0001_initial.py": "8c97da8b7242a51a0b32fbd60b92a7c1565d3fc9cb06460e683da4d1d3e4a06f",
+    "backend/apps/identidad/migrations/0002_apellido_opcional.py": "1ccf6d899dfd36ddf8ece36dc8ac2d7d5523cf48efc02ab5e9e7a78f45eb8c7c",
+    "backend/apps/identidad/migrations/0003_desafios_verificacion.py": "72e874aa66d299461fc55d43960482561e25f98dfcbc716672d1f690c124a7d5",
+    "backend/apps/identidad/migrations/0004_activacion_cuenta.py": "312cc465d715ff97b2595fbfa04d064d3291ad6d0cef0ebaaa9eed6cabd77f49",
+    "backend/apps/identidad/migrations/0005_login_sin_codigo.py": "2a7511b0e4fc5b95463e30170ae377d4a47e443e22d8194f5523eee17f6afb06",
+    "backend/apps/identidad/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/apps/estructura/migrations/0001_initial.py": "deb74f1cf06f4326ada358f4b373a894e73c10a1b594ff4e95764e2e70a964c4"
+  }
+}

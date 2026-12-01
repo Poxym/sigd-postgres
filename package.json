@@ -3,18 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=24"
-  },
+  "engines": { "node": ">=24" },
   "scripts": {
-    "start": "node --env-file-if-exists=.env src/server.mjs",
-    "seed": "node --env-file-if-exists=.env src/db-cli.mjs seed",
-    "check": "node --env-file-if-exists=.env src/db-cli.mjs check",
-    "test": "node --test test/domain.test.mjs test/ids.test.mjs test/security.test.mjs",
-    "test:provider": "node --env-file-if-exists=.env --test test/provider.test.mjs",
-    "migrate": "node --env-file-if-exists=.env migrate.mjs"
+    "start": "npm run check",
+    "migrate": "node --env-file-if-exists=.env migrate.mjs",
+    "check": "node --env-file-if-exists=.env tools/run-python.mjs tools/verify_chen.py",
+    "test": "node tools/run-python.mjs -m unittest discover -s tests -v",
+    "test:provider": "npm run check",
+    "test:integration": "node --env-file-if-exists=.env tools/run-python.mjs tools/verify_chen.py --exercise",
+    "test:legacy": "node --test test/domain.test.mjs test/ids.test.mjs test/security.test.mjs",
+    "migrate:legacy": "node --env-file-if-exists=.env legacy/migrate-node.mjs"
   },
-  "dependencies": {
-    "pg": "^8.16.3"
-  }
+  "dependencies": { "pg": "^8.16.3" }
 }
