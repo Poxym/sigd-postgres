@@ -1,4 +1,5 @@
-import {randomUUID,createHash,randomBytes} from 'node:crypto';
+import {createHash,randomBytes} from 'node:crypto';
+import {uuid7 as randomUUID} from './ids.mjs';
 import {hashPassword,verifyPassword} from './security.mjs';
 import D from './plan-domain.cjs';
 const INF_KEYS=['A','B','C','D','E','F','G','H','I'];
@@ -33,10 +34,22 @@ export class Service{
   const visible=this.s.documents.filter(d=>this.canRead(d)),period=this.period(),cat=this.s.catalog_versions.find(c=>c.id===period.catalog_id);
   const plans=Object.fromEntries(visible.filter(d=>d.kind==='PLAN').map(d=>[d.id,this.dto(d)]));const snaps={};
   for(const v of this.s.document_versions.filter(v=>visible.some(d=>d.id===v.document_id)&&v.content.kind!=='REPORT'))snaps[v.document_id+'#'+v.number]={key:v.document_id+'#'+v.number,planId:v.document_id,version:v.number,status:v.content.status,createdAt:v.at,plan:clone(v.content)};
-  const people=Object.fromEntries(this.s.teachers.filter(t=>t.id===this.teacher()?.id||this.has('plan','review')).map(t=>{const u=this.s.users.find(u=>u.id===t.user_id),career=this.s.careers.find(c=>c.id===this.career(t.id));return[t.id,{id:t.id,employeeNumber:u.employee_number,name:name(u),career:career?.name||'',campus:this.s.campuses.find(c=>c.id===career?.campus_id)?.name||''}]}));
+  const people=Object.fromEntries(this.s.teachers.filter(t=>t.id===this.teacher()?.id||this.canReview({teacher_id:t.id,career_id:this.career(t.id)})).map(t=>{const u=this.s.users.find(u=>u.id===t.user_id),career=this.s.careers.find(c=>c.id===this.career(t.id));return[t.id,{id:t.id,employeeNumber:u.employee_number,name:name(u),career:career?.name||'',campus:this.s.campuses.find(c=>c.id===career?.campus_id)?.name||''}]}));
   return{profile:this.profile(),period,catalog:cat.content,catalogId:cat.id,people,planState:{v:2,plans,snaps,visits:this.s.review_visits.filter(v=>v.reviewer_id===this.userId).map(v=>{const ver=this.s.document_versions.find(x=>x.id===v.version_id);return{key:ver.document_id+'#'+ver.number+'#'+v.section_key,planId:ver.document_id,version:ver.number,sectionId:v.section_key,at:v.at}}),published:cat.content.version,notes:this.s.notifications.filter(n=>n.user_id===this.userId).map(n=>({id:n.id,userId:this.teacher()?.id||this.userId,type:'message',title:n.title,body:n.body,planId:n.document_id,version:plans[n.document_id]?.version,createdAt:n.at,readAt:n.read_at}))},reports:visible.filter(d=>d.kind==='REPORT').map(d=>this.dto(d)),vr:this.vrData(),windows:this.s.capture_windows.filter(w=>w.period_id===period.id).map(w=>({kind:w.kind,opens_at:w.opens_at,closes_at:w.closes_at,enabled:w.enabled})),lookup:this.lookup()};
  }
  lookup(){return{groups:this.s.groups,subjects:this.s.subjects,assignments:this.s.teaching_assignments.filter(a=>a.teacher_id===this.teacher()?.id&&!a.end).map(a=>{const o=this.s.course_offerings.find(o=>o.id===a.offering_id);return{...a,subject:this.s.subjects.find(x=>x.id===o.subject_id),group:this.s.groups.find(x=>x.id===o.group_id)}})}}
+ createPeriod(b){
+  this.require('catalog','write');
+  const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+  fail(typeof b.code==='string'&&b.code.trim().length>0&&b.code.trim().length<=20,'Clave de periodo inválida.');
+  fail(validDate(b.start)&&validDate(b.end)&&b.start<b.end,'Fechas de periodo inválidas.');
+  fail(!this.s.periods.some(p=>p.code===b.code.trim()),'La clave de periodo ya existe.');
+  fail(!this.s.periods.some(p=>b.start<=p.end&&b.end>=p.start),'El periodo se traslapa con otro existente.');
+  const p={id:uid(),code:b.code.trim(),start:b.start,end:b.end,effective_weeks:b.effective_weeks??14,nominal_weekly_minutes:b.nominal_weekly_minutes??2400,maximum_weekly_minutes:b.maximum_weekly_minutes??2400,enforce_maximum:b.enforce_maximum??true,rejection_threshold:b.rejection_threshold??30,state:'open',catalog_id:null};
+  for(const key of ['effective_weeks','nominal_weekly_minutes','maximum_weekly_minutes'])fail(typeof p[key]==='number'&&Number.isFinite(p[key])&&p[key]>0,'Las semanas y minutos deben ser números positivos.');
+  fail(typeof p.enforce_maximum==='boolean'&&typeof p.rejection_threshold==='number'&&p.rejection_threshold>=0&&p.rejection_threshold<=100,'Configuración de periodo inválida.');
+  this.s.periods.push(p);this.audit('create','periods',p.id,null,p);return p;
+ }
  create(kind){
   fail(['PLAN','REPORT'].includes(kind),'Tipo de documento inválido.');this.require(kind==='PLAN'?'plan':'report','write');const t=this.teacher();fail(t,'La cuenta no tiene perfil docente.');const period=this.period();this.window(period.id,kind);
   const existing=this.s.documents.find(d=>d.teacher_id===t.id&&d.period_id===period.id&&d.kind===kind);if(existing)return this.dto(existing);

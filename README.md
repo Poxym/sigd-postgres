@@ -1,3 +1,5 @@
+> Integración 30/11/2026: ver [compatibilidad Django/Angular](docs/INTEGRACION_DJANGO.md) y los ADR-010/ADR-011 del repositorio del sistema. Los resultados de abajo conservan la validación histórica; no equivalen a un despliegue institucional.
+
 # SIGD PostgreSQL
 
 Implementación física del modelo relacional corregido: 58 tablas, 90 FK, índices, unicidad, controles de rangos y protección de versiones históricas. Las migraciones se generan desde el mismo `modelo/schema.json` que usa el servicio de dominio.

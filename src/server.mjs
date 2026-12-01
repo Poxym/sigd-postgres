@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
+import {uuid7 as randomUUID} from './ids.mjs';
 import {SQLiteRepository} from './repository.mjs';
 import {Service,DomainError,validateRelations} from './service.mjs';
 import {seed} from './seed.mjs';
@@ -16,6 +16,7 @@ else if(process.env.DB_PROVIDER==='firebase'){const{FirebaseRepository}=await im
 else repo=new SQLiteRepository(path.join(dataDir,'sigd.sqlite'),schema.tables);
 if(process.env.SIGD_DEMO==='1')await repo.transaction(s=>{seed(s,process.env.DEMO_PASSWORD||'Unistmo#2026');validateRelations(s,schema)});
 const root=path.resolve(here,'../public'),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.svg':'image/svg+xml'};
+const dummyPasswordHash=hashPassword(token());
 const limits=new Map();let chain=Promise.resolve();
 const transaction=fn=>{const p=chain.then(()=>repo.transaction(async s=>{const result=await fn(s);validateRelations(s,schema);return result}));chain=p.catch(()=>{});return p};
 const json=(res,status,body,headers={})=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers});res.end(JSON.stringify(body))};
@@ -26,12 +27,14 @@ async function handler(req,res){
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');res.setHeader('X-Frame-Options','DENY');
  try{
   const url=new URL(req.url,'http://localhost'),route=url.pathname,method=req.method;
-  if(route==='/api/health')return json(res,200,{ok:true,provider:process.env.DB_PROVIDER||'sqlite',schemaVersion:schema.version});
+  if(route==='/api/health')return json(res,200,await transaction(()=>({ok:true,provider:process.env.DB_PROVIDER||'sqlite',schemaVersion:schema.version})));
+   if(route==='/api/periods'&&method==='POST'){const b=await body(req);return json(res,201,await transaction(s=>current(s,req).createPeriod(b)))}
+   if(route==='/api/periods'&&method==='GET')return json(res,200,await transaction(s=>{current(s,req);return s.periods}));
   if(route.startsWith('/api/')){
    if(!['GET','HEAD'].includes(method))checkOrigin(req);
    if(route==='/api/login'&&method==='POST'){
-    const b=await body(req),key=req.socket.remoteAddress+'|'+String(b.identifier).toLowerCase(),now=Date.now(),attempt=limits.get(key)||{n:0,reset:now+15*60*1000};if(attempt.reset<=now){attempt.n=0;attempt.reset=now+15*60*1000}if(attempt.n>=5)return json(res,429,{error:'Demasiados intentos. Intenta dentro de 15 minutos.'});attempt.n++;limits.set(key,attempt);
-    const result=await transaction(s=>{const u=s.users.find(u=>u.active&&(u.employee_number===String(b.identifier).trim()||u.email.toLowerCase()===String(b.identifier).trim().toLowerCase()));const cred=u&&s.credentials.find(c=>c.user_id===u.id);if(!cred||!verifyPassword(String(b.password||''),cred.password_hash))throw new DomainError('Credenciales incorrectas.',401);const value=token(),created=new Date();s.sessions.push({id:randomUUID(),user_id:u.id,token_hash:hashToken(value),created_at:created.toISOString(),expires_at:new Date(+created+8*3600000).toISOString(),revoked_at:null});return{value,data:new Service(s,u.id).bootstrap()}});limits.delete(key);return json(res,200,result.data,{'Set-Cookie':`sigd=${result.value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${process.env.COOKIE_SECURE==='1'?'; Secure':''}`});
+    const b=await body(req),key=req.socket.remoteAddress+'|'+String(b.identifier).trim().toLowerCase(),now=Date.now(),attempt=limits.get(key)||{n:0,reset:now+15*60*1000};if(attempt.reset<=now){attempt.n=0;attempt.reset=now+15*60*1000}if(attempt.n>=5)return json(res,429,{error:'Demasiados intentos. Intenta dentro de 15 minutos.'});attempt.n++;limits.set(key,attempt);
+    const result=await transaction(s=>{const u=s.users.find(u=>u.active&&(u.employee_number===String(b.identifier).trim()||u.email.toLowerCase()===String(b.identifier).trim().toLowerCase()));const cred=u&&s.credentials.find(c=>c.user_id===u.id);const valid=verifyPassword(String(b.password||''),cred?.password_hash||dummyPasswordHash);if(!cred||!valid)throw new DomainError('Credenciales incorrectas.',401);const value=token(),created=new Date();s.sessions.push({id:randomUUID(),user_id:u.id,token_hash:hashToken(value),created_at:created.toISOString(),expires_at:new Date(+created+8*3600000).toISOString(),revoked_at:null});return{value,data:new Service(s,u.id).bootstrap()}});limits.delete(key);return json(res,200,result.data,{'Set-Cookie':`sigd=${result.value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${process.env.COOKIE_SECURE==='1'?'; Secure':''}`});
    }
    if(route==='/api/logout'&&method==='POST'){await transaction(s=>{const svc=current(s,req);for(const session of s.sessions.filter(x=>x.user_id===svc.userId&&!x.revoked_at))session.revoked_at=new Date().toISOString()});return json(res,200,{ok:true},{'Set-Cookie':'sigd=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})}
    if(route==='/api/bootstrap'&&method==='GET')return json(res,200,await transaction(s=>current(s,req).bootstrap()));
@@ -72,3 +75,4 @@ async function handler(req,res){
 export {handler,repo};
 const server=createServer(handler);server.requestTimeout=30000;server.headersTimeout=15000;server.listen(Number(process.env.PORT||4200),process.env.HOST||'127.0.0.1',()=>console.log('SIGD en http://'+(process.env.HOST||'127.0.0.1')+':'+(process.env.PORT||4200)));
 process.on('SIGINT',()=>server.close(()=>{repo.close?.();process.exit()}));
+

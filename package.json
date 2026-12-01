@@ -10,7 +10,7 @@
     "start": "node --env-file-if-exists=.env src/server.mjs",
     "seed": "node --env-file-if-exists=.env src/db-cli.mjs seed",
     "check": "node --env-file-if-exists=.env src/db-cli.mjs check",
-    "test": "node --test test/domain.test.mjs",
+    "test": "node --test test/domain.test.mjs test/ids.test.mjs test/security.test.mjs",
     "test:provider": "node --env-file-if-exists=.env --test test/provider.test.mjs",
     "migrate": "node --env-file-if-exists=.env migrate.mjs"
   },
