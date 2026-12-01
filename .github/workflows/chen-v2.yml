@@ -1,0 +1,39 @@
+name: Chen V2 y sistema Carlos sin cambios
+on: [push, pull_request]
+jobs:
+  chen-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_DB: sigd_chen_ci, POSTGRES_USER: sigd, POSTGRES_PASSWORD: chen-prueba-ci }
+        ports: ["5432:5432"]
+        options: --health-cmd="pg_isready -U sigd -d sigd_chen_ci" --health-interval=5s --health-retries=10
+    env:
+      DATABASE_URL: postgresql://sigd:chen-prueba-ci@127.0.0.1:5432/sigd_chen_ci
+      SIGD_SYSTEM_DIR: ${{ github.workspace }}/sistema
+      SIGD_ALLOW_TEST_DATA: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: bd }
+      - uses: actions/checkout@v4
+        with:
+          repository: Poxym/sigd-sistema
+          ref: caf82b1cea515dde98820d5b0dd2b71686c097d7
+          path: sistema
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+        working-directory: bd
+      - run: python -m unittest discover -s tests -v
+        working-directory: bd
+      - run: python tools/migrate_chen.py
+        working-directory: bd
+      - run: python tools/verify_chen.py --exercise
+        working-directory: bd
+      - name: Confirmar que no se cambió ningún archivo del sistema
+        run: git -C sistema diff --exit-code && test -z "$(git -C sistema ls-files --others --exclude-standard)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: evidencia-chen-v2, path: bd/evidence/ }

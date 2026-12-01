@@ -1,7 +1,9 @@
-FROM node:24-alpine
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
-COPY migrate.mjs ./
-COPY migrations ./migrations
-CMD ["node", "migrate.mjs"]
+FROM python:3.13-slim
+WORKDIR /bd
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY tools ./tools
+COPY migrations/chen ./migrations/chen
+COPY modelo/chen-v2 ./modelo/chen-v2
+ENV PYTHONDONTWRITEBYTECODE=1 SIGD_SYSTEM_DIR=/sistema
+CMD ["python", "tools/migrate_chen.py"]
