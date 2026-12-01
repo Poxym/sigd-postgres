@@ -32,6 +32,15 @@ jobs:
         working-directory: bd
       - run: python tools/verify_chen.py --exercise
         working-directory: bd
+      - name: Suite original de Carlos sobre PostgreSQL con las extensiones Chen
+        working-directory: sistema/backend
+        env:
+          PYTHONPATH: ${{ github.workspace }}/bd/tools:${{ github.workspace }}/sistema/backend
+          POSTGRES_DB: sigd_chen_ci
+          POSTGRES_USER: sigd
+          POSTGRES_PASSWORD: chen-prueba-ci
+          POSTGRES_HOST: 127.0.0.1
+        run: python manage.py test --settings=chen_test_settings --verbosity=2
       - name: Confirmar que no se cambió ningún archivo del sistema
         run: git -C sistema diff --exit-code && test -z "$(git -C sistema ls-files --others --exclude-standard)"
       - uses: actions/upload-artifact@v4

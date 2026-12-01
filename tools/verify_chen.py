@@ -28,7 +28,7 @@ def main():
         done.append(name)
     def sql(query,args=(),one=False):
         with connection.cursor() as c:
-            c.execute(query,args)
+            c.execute(query,args or None)
             if c.description:return c.fetchone() if one else c.fetchall()
     def insert(table,**data):
         cols=','.join('"'+x+'"' for x in data)
@@ -128,7 +128,8 @@ def main():
     bad('no autorrevisión','INSERT INTO reviews(documento_id,version_numero,asignacion_rol_id,resultado) VALUES(%s,1,%s,%s)',(plan,assignments['DOCENTE'].id,'APROBADO'),{'23514'})
     bad('no más aprobados que inscritos','UPDATE course_results SET alumnos_aprobados=31 WHERE id=%s',(course,),{'23514'})
     bad('FK sin referencia rechazada','INSERT INTO campuses(universidad_id,nombre) VALUES(%s,%s)',(nuevo_id(),'Huérfano'),{'23503'})
-    bad('documento debe tener snapshot y especialización','INSERT INTO documents(docente_id,periodo_id,tipo) VALUES(%s,%s,%s)',(teacher,period.id,'INFORME'),{'23505','23514'})
+    other_period=Periodo.objects.create(clave='CHEN-2042',inicio='2042-01-01',fin='2042-06-30')
+    bad('documento debe tener snapshot y especialización','INSERT INTO documents(docente_id,periodo_id,tipo) VALUES(%s,%s,%s)',(teacher,other_period.id,'PLAN'),{'23514'})
     # Repetir el despliegue no reescribe contraseñas ni identidades y no altera el código.
     subprocess.run([sys.executable,str(ROOT/'tools/migrate_chen.py')],env=env,check=True)
     u.refresh_from_db();check('migración repetida preserva identidad y hash',{'id':u.id,'password':u.password,'correo':u.correo}==baseline)
