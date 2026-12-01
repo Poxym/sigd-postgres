@@ -128,6 +128,13 @@ def main():
     bad('no autorrevisión','INSERT INTO reviews(documento_id,version_numero,asignacion_rol_id,resultado) VALUES(%s,1,%s,%s)',(plan,assignments['DOCENTE'].id,'APROBADO'),{'23514'})
     bad('no más aprobados que inscritos','UPDATE course_results SET alumnos_aprobados=31 WHERE id=%s',(course,),{'23514'})
     bad('FK sin referencia rechazada','INSERT INTO campuses(universidad_id,nombre) VALUES(%s,%s)',(nuevo_id(),'Huérfano'),{'23503'})
+    bad('carrera no puede ser su propia antecesora','UPDATE careers SET anterior_id=id WHERE id=%s',(career,),{'23514'})
+    bad('asignación no puede sustituirse a sí misma','UPDATE teaching_assignments SET anterior_id=id WHERE id=%s',(assignment,),{'23514'})
+    bad('registro no puede originarse a sí mismo','UPDATE activity_records SET origen_id=id WHERE id=%s',(record,),{'23514'})
+    unique_role=Rol.objects.create(codigo='CHEN_UNICO',nombre='Prueba de exclusividad')
+    sql('UPDATE roles SET es_unico=true WHERE id=%s',(unique_role.id,))
+    AsignacionRol.objects.create(usuario=head,rol=unique_role,inicio=date.today())
+    bad('rol único impide nombramientos simultáneos','INSERT INTO role_assignments(id,usuario_id,rol_id,inicio) VALUES(%s,%s,%s,%s)',(nuevo_id(),admin.id,unique_role.id,date.today()),{'23514'})
     other_period=Periodo.objects.create(clave='CHEN-2042',inicio='2042-01-01',fin='2042-06-30')
     bad('documento debe tener snapshot y especialización','INSERT INTO documents(docente_id,periodo_id,tipo) VALUES(%s,%s,%s)',(teacher,other_period.id,'PLAN'),{'23514'})
     # Repetir el despliegue no reescribe contraseñas ni identidades y no altera el código.
