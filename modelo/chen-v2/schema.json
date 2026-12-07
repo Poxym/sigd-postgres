@@ -422,7 +422,7 @@
       "name": "universities",
       "entity": "UNIVERSIDAD",
       "page": 4,
-      "managed_by": "chen",
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",
@@ -450,7 +450,7 @@
       "name": "campuses",
       "entity": "CAMPUS",
       "page": 4,
-      "managed_by": "chen",
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",
@@ -496,7 +496,7 @@
       "name": "careers",
       "entity": "CARRERA",
       "page": 4,
-      "managed_by": "chen",
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",
@@ -947,7 +947,7 @@
       "name": "teacher_categories",
       "entity": "CATEGORÍA DOCENTE",
       "page": 3,
-      "managed_by": "chen",
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",
@@ -1011,7 +1011,7 @@
       "name": "teachers",
       "entity": "DOCENTE",
       "page": 3,
-      "managed_by": "chen",
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",
@@ -1254,7 +1254,7 @@
       "name": "affiliations",
       "entity": "ADSCRIPCIÓN DOCENTE",
       "page": 3,
-      "managed_by": "chen",
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",
@@ -1526,7 +1526,7 @@
       "name": "audit_events",
       "entity": "BITÁCORA",
       "page": 3,
-      "managed_by": "chen",
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",
@@ -3484,7 +3484,7 @@
       "name": "career_campuses",
       "entity": null,
       "page": 4,
-      "managed_by": "chen",
+      "managed_by": "django",
       "columns": [
         {
           "name": "id",

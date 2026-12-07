@@ -11,31 +11,6 @@ CREATE TABLE "permissions" (
   UNIQUE ("accion","recurso")
 );
 
-CREATE TABLE "universities" (
-  "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
-  "nombre" varchar(200) NOT NULL,
-  PRIMARY KEY ("id")
-);
-
-CREATE TABLE "campuses" (
-  "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
-  "universidad_id" varchar(36) NOT NULL,
-  "nombre" varchar(200) NOT NULL,
-  "estado" varchar(20) NOT NULL DEFAULT 'ACTIVO',
-  PRIMARY KEY ("id")
-);
-
-CREATE TABLE "careers" (
-  "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
-  "anterior_id" varchar(36),
-  "clave" varchar(40) NOT NULL,
-  "nombre" varchar(200) NOT NULL,
-  "estado" varchar(20) NOT NULL DEFAULT 'ACTIVO',
-  PRIMARY KEY ("id"),
-  UNIQUE ("clave"),
-  CHECK (anterior_id IS NULL OR anterior_id<>id)
-);
-
 CREATE TABLE "study_plans" (
   "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
   "carrera_id" varchar(36) NOT NULL,
@@ -104,25 +79,6 @@ CREATE TABLE "capture_windows" (
   CHECK (fecha_cierre>fecha_apertura)
 );
 
-CREATE TABLE "teacher_categories" (
-  "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
-  "nombre" varchar(120) NOT NULL,
-  "nivel" varchar(80) NOT NULL,
-  "descripcion" text NOT NULL DEFAULT '',
-  "estado" varchar(20) NOT NULL DEFAULT 'ACTIVO',
-  "es_investigador" boolean NOT NULL DEFAULT false,
-  PRIMARY KEY ("id")
-);
-
-CREATE TABLE "teachers" (
-  "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
-  "usuario_id" varchar(36) NOT NULL,
-  "categoria_id" varchar(36) NOT NULL,
-  "fecha_ingreso" date NOT NULL,
-  PRIMARY KEY ("id"),
-  UNIQUE ("usuario_id")
-);
-
 CREATE TABLE "degrees" (
   "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
   "usuario_id" varchar(36) NOT NULL,
@@ -145,16 +101,6 @@ CREATE TABLE "distinctions" (
   "tipo" varchar(120) NOT NULL,
   "nivel" varchar(80) NOT NULL,
   "fecha_dictamen" date NOT NULL,
-  "fecha_inicio" date NOT NULL,
-  "fecha_fin" date,
-  PRIMARY KEY ("id"),
-  CHECK (fecha_fin IS NULL OR fecha_fin>=fecha_inicio)
-);
-
-CREATE TABLE "affiliations" (
-  "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
-  "docente_id" varchar(36) NOT NULL,
-  "carrera_id" varchar(36) NOT NULL,
   "fecha_inicio" date NOT NULL,
   "fecha_fin" date,
   PRIMARY KEY ("id"),
@@ -194,20 +140,6 @@ CREATE TABLE "sessions" (
   PRIMARY KEY ("id"),
   UNIQUE ("session_key"),
   CHECK (fecha_fin IS NULL OR fecha_fin>=fecha_inicio)
-);
-
-CREATE TABLE "audit_events" (
-  "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
-  "usuario_id" varchar(36) NOT NULL,
-  "fecha_hora" timestamptz NOT NULL DEFAULT now(),
-  "accion" varchar(80) NOT NULL,
-  "descripcion" text NOT NULL,
-  "entidad_afectada" varchar(120) NOT NULL,
-  "campo_afectado" varchar(120),
-  "id_registro_afectado" varchar(128) NOT NULL,
-  "valor_anterior" jsonb,
-  "valor_nuevo" jsonb,
-  PRIMARY KEY ("id")
 );
 
 CREATE TABLE "notifications" (
@@ -521,14 +453,6 @@ CREATE TABLE "panels" (
   PRIMARY KEY ("id")
 );
 
-CREATE TABLE "career_campuses" (
-  "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
-  "carrera_id" varchar(36) NOT NULL,
-  "campus_id" varchar(36) NOT NULL,
-  PRIMARY KEY ("id"),
-  UNIQUE ("carrera_id","campus_id")
-);
-
 CREATE TABLE "role_permissions" (
   "id" varchar(36) NOT NULL DEFAULT chen_uuid7(),
   "rol_id" varchar(36) NOT NULL,
@@ -581,22 +505,6 @@ CREATE TABLE "query_parameters" (
   CHECK (posicion>=0)
 );
 
-ALTER TABLE "role_assignments" ADD CONSTRAINT "chen_fk_role_assignments_campus_id" FOREIGN KEY ("campus_id") REFERENCES "campuses"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_role_assignments_campus_id" ON "role_assignments"("campus_id");
-
-ALTER TABLE "role_assignments" ADD CONSTRAINT "chen_fk_role_assignments_carrera_id" FOREIGN KEY ("carrera_id") REFERENCES "careers"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_role_assignments_carrera_id" ON "role_assignments"("carrera_id");
-
-ALTER TABLE "campuses" ADD CONSTRAINT "chen_fk_campuses_universidad_id" FOREIGN KEY ("universidad_id") REFERENCES "universities"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_campuses_universidad_id" ON "campuses"("universidad_id");
-
-ALTER TABLE "careers" ADD CONSTRAINT "chen_fk_careers_anterior_id" FOREIGN KEY ("anterior_id") REFERENCES "careers"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_careers_anterior_id" ON "careers"("anterior_id");
-
 ALTER TABLE "study_plans" ADD CONSTRAINT "chen_fk_study_plans_carrera_id" FOREIGN KEY ("carrera_id") REFERENCES "careers"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
 
 CREATE INDEX "chen_idx_study_plans_carrera_id" ON "study_plans"("carrera_id");
@@ -633,14 +541,6 @@ ALTER TABLE "capture_windows" ADD CONSTRAINT "chen_fk_capture_windows_periodo_id
 
 CREATE INDEX "chen_idx_capture_windows_periodo_id" ON "capture_windows"("periodo_id");
 
-ALTER TABLE "teachers" ADD CONSTRAINT "chen_fk_teachers_usuario_id" FOREIGN KEY ("usuario_id") REFERENCES "users"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_teachers_usuario_id" ON "teachers"("usuario_id");
-
-ALTER TABLE "teachers" ADD CONSTRAINT "chen_fk_teachers_categoria_id" FOREIGN KEY ("categoria_id") REFERENCES "teacher_categories"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_teachers_categoria_id" ON "teachers"("categoria_id");
-
 ALTER TABLE "degrees" ADD CONSTRAINT "chen_fk_degrees_usuario_id" FOREIGN KEY ("usuario_id") REFERENCES "users"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
 
 CREATE INDEX "chen_idx_degrees_usuario_id" ON "degrees"("usuario_id");
@@ -648,14 +548,6 @@ CREATE INDEX "chen_idx_degrees_usuario_id" ON "degrees"("usuario_id");
 ALTER TABLE "distinctions" ADD CONSTRAINT "chen_fk_distinctions_docente_id" FOREIGN KEY ("docente_id") REFERENCES "teachers"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
 
 CREATE INDEX "chen_idx_distinctions_docente_id" ON "distinctions"("docente_id");
-
-ALTER TABLE "affiliations" ADD CONSTRAINT "chen_fk_affiliations_docente_id" FOREIGN KEY ("docente_id") REFERENCES "teachers"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_affiliations_docente_id" ON "affiliations"("docente_id");
-
-ALTER TABLE "affiliations" ADD CONSTRAINT "chen_fk_affiliations_carrera_id" FOREIGN KEY ("carrera_id") REFERENCES "careers"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_affiliations_carrera_id" ON "affiliations"("carrera_id");
 
 ALTER TABLE "teaching_assignments" ADD CONSTRAINT "chen_fk_teaching_assignments_docente_id" FOREIGN KEY ("docente_id") REFERENCES "teachers"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
 
@@ -688,10 +580,6 @@ CREATE INDEX "chen_idx_sessions_usuario_id" ON "sessions"("usuario_id");
 ALTER TABLE "sessions" ADD CONSTRAINT "chen_fk_sessions_asignacion_rol_id" FOREIGN KEY ("asignacion_rol_id") REFERENCES "role_assignments"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
 
 CREATE INDEX "chen_idx_sessions_asignacion_rol_id" ON "sessions"("asignacion_rol_id");
-
-ALTER TABLE "audit_events" ADD CONSTRAINT "chen_fk_audit_events_usuario_id" FOREIGN KEY ("usuario_id") REFERENCES "users"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_audit_events_usuario_id" ON "audit_events"("usuario_id");
 
 ALTER TABLE "notifications" ADD CONSTRAINT "chen_fk_notifications_usuario_id" FOREIGN KEY ("usuario_id") REFERENCES "users"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
 
@@ -841,14 +729,6 @@ ALTER TABLE "panels" ADD CONSTRAINT "chen_fk_panels_propietario_id" FOREIGN KEY 
 
 CREATE INDEX "chen_idx_panels_propietario_id" ON "panels"("propietario_id");
 
-ALTER TABLE "career_campuses" ADD CONSTRAINT "chen_fk_career_campuses_carrera_id" FOREIGN KEY ("carrera_id") REFERENCES "careers"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_career_campuses_carrera_id" ON "career_campuses"("carrera_id");
-
-ALTER TABLE "career_campuses" ADD CONSTRAINT "chen_fk_career_campuses_campus_id" FOREIGN KEY ("campus_id") REFERENCES "campuses"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
-
-CREATE INDEX "chen_idx_career_campuses_campus_id" ON "career_campuses"("campus_id");
-
 ALTER TABLE "role_permissions" ADD CONSTRAINT "chen_fk_role_permissions_rol_id" FOREIGN KEY ("rol_id") REFERENCES "roles"("id") ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;
 
 CREATE INDEX "chen_idx_role_permissions_rol_id" ON "role_permissions"("rol_id");
@@ -894,6 +774,17 @@ ALTER TABLE "query_parameters" ADD CONSTRAINT "chen_fk_query_parameters_consulta
 CREATE INDEX "chen_idx_query_parameters_consulta_id" ON "query_parameters"("consulta_id");
 
 ALTER TABLE roles ADD COLUMN descripcion text NOT NULL DEFAULT '', ADD COLUMN es_unico boolean NOT NULL DEFAULT false;
+
+-- Tablas creadas por Django (identidad, estructura, docentes, bitacora): Chen conserva sus valores por defecto en la
+-- base, para que un INSERT en SQL que no los mande funcione igual que antes. Django siempre manda los suyos.
+ALTER TABLE universities ALTER COLUMN id SET DEFAULT chen_uuid7();
+ALTER TABLE campuses ALTER COLUMN id SET DEFAULT chen_uuid7(), ALTER COLUMN estado SET DEFAULT 'ACTIVO';
+ALTER TABLE careers ALTER COLUMN id SET DEFAULT chen_uuid7(), ALTER COLUMN estado SET DEFAULT 'ACTIVO';
+ALTER TABLE career_campuses ALTER COLUMN id SET DEFAULT chen_uuid7();
+ALTER TABLE teacher_categories ALTER COLUMN id SET DEFAULT chen_uuid7(), ALTER COLUMN descripcion SET DEFAULT '', ALTER COLUMN estado SET DEFAULT 'ACTIVO', ALTER COLUMN es_investigador SET DEFAULT false;
+ALTER TABLE teachers ALTER COLUMN id SET DEFAULT chen_uuid7();
+ALTER TABLE affiliations ALTER COLUMN id SET DEFAULT chen_uuid7();
+ALTER TABLE audit_events ALTER COLUMN id SET DEFAULT chen_uuid7(), ALTER COLUMN fecha_hora SET DEFAULT now();
 
 ALTER TABLE role_assignments ADD COLUMN numero_oficio text, ADD COLUMN alcance varchar(20) GENERATED ALWAYS AS (CASE WHEN carrera_id IS NOT NULL THEN 'CARRERA' WHEN campus_id IS NOT NULL THEN 'CAMPUS' ELSE 'INSTITUCIONAL' END) STORED, ADD CONSTRAINT chen_vigencia_rol CHECK(fin IS NULL OR fin>=inicio);
 
