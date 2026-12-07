@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Poxym/sigd-sistema
-          ref: caf82b1cea515dde98820d5b0dd2b71686c097d7
+          ref: d41488fd297aaa5c2792ed1653f1ababdc5a5e02  # sigd-sistema PR #14 (contrato en modelo/chen-v2/system-contract.json)
           path: sistema
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
