@@ -6,4 +6,4 @@ Seguir el [README](../README.md) y el [ADR-010 versión 2](adr/ADR-010_Compatibi
 
 No cambiar el repositorio del sistema, duplicar usuarios, usar migraciones ficticias o aplicar los SQL Node anteriores sobre la misma base. El migrador comprueba el contrato y rechaza una instalación que corresponda a otro esquema.
 
-Referencia verificada: `Poxym/sigd-sistema@caf82b1cea515dde98820d5b0dd2b71686c097d7`. Evidencia: [PostgreSQL 17 y suite original de 69 pruebas](https://github.com/Poxym/sigd-postgres/actions/runs/46660459688).
+Referencia verificada: `Poxym/sigd-sistema@d41488fd297aaa5c2792ed1653f1ababdc5a5e02` (rama `administracion/usuarios-completo`, PR #14 de `sigd-sistema`). Django crea además las 8 tablas del alta de usuarios (ver README). Evidencia local: [`docs/evidencia/verification-2026-12-06.json`](evidencia/verification-2026-12-06.json), 91 comprobaciones con `--exercise` sobre una base `test_` en PostgreSQL 17. La anterior, contra `caf82b1`: [PostgreSQL 17 y suite original de 69 pruebas](https://github.com/Poxym/sigd-postgres/actions/runs/46660459688).

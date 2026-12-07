@@ -36,7 +36,7 @@ El `compose.yaml` de este repositorio se reserva para una **base aislada**. Su p
 
 ## Propiedad y reglas de integración
 
-Django conserva `users`, `roles`, `role_assignments`, `periods`, `django_session` y `verification_challenges`, con sus tipos, hashes y endpoints originales. Las extensiones usan `public`, strings UUID v7 de 36 caracteres y FK al núcleo. No existe un segundo login ni se necesita el gateway Node para el acceso nativo.
+Django conserva `users`, `roles`, `role_assignments`, `periods`, `django_session` y `verification_challenges`, con sus tipos, hashes y endpoints originales. Desde la rama `bd/tablas-de-usuarios-en-django`, Django también crea las 8 tablas que usa el alta de usuarios: `universities`, `campuses`, `careers`, `career_campuses`, `teacher_categories`, `teachers`, `affiliations` y `audit_events`, con los mismos nombres, columnas, únicos y CHECK de Chen V2; `001_chen_v2.sql` ya no las crea ni repite sus FK, y solo les devuelve los valores por defecto de la base (`chen_uuid7()`, `'ACTIVO'`, `now()`). Las FK de las demás tablas hacia ellas, la columna `alcance`, `chen_vigencia_rol`, `chen_rol_carrera_campus` y los triggers se conservan. Las extensiones usan `public`, strings UUID v7 de 36 caracteres y FK al núcleo. No existe un segundo login ni se necesita el gateway Node para el acceso nativo.
 
 Carrera-Campus es M:N. Cada documento tiene snapshot propio y exactamente un subtipo Plan/Informe. La versión de documento usa `(documento_id, numero)`. El Informe sigue un Plan único y la versión aprobada correspondiente. Catálogos publicados, snapshots y versiones congeladas no se reescriben. Las relaciones multivaluadas tienen tablas puente; los porcentajes se derivan de conteos con denominador congelado.
 

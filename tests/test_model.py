@@ -17,9 +17,12 @@ class ModelTests(unittest.TestCase):
                 if c['ref']:
                     parent,col=c['ref'].split('.');self.assertIn(col,names[parent])
     def test_native_core_ownership(self):
-        self.assertEqual({t['name'] for t in self.m['tables'] if t['managed_by']=='django'},{'users','roles','role_assignments','periods'})
+        # Django crea el núcleo y, desde la rama bd/tablas-de-usuarios-en-django, las 8 tablas de la ficha de usuario.
+        django={'users','roles','role_assignments','periods','universities','campuses','careers','career_campuses',
+                'teacher_categories','teachers','affiliations','audit_events'}
+        self.assertEqual({t['name'] for t in self.m['tables'] if t['managed_by']=='django'},django)
         sql=(ROOT/'migrations/chen/001_chen_v2.sql').read_text(encoding='utf8')
-        for name in ['users','roles','role_assignments','periods']:
+        for name in django:
             self.assertNotIn('CREATE TABLE "'+name+'"',sql)
     def test_campus_career_is_many_to_many(self):
         t=next(t for t in self.m['tables'] if t['name']=='careers');self.assertNotIn('campus_id',{c['name'] for c in t['columns']})
